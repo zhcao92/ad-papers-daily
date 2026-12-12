@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动驾驶论文每日速览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563EB;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10B981;
+        }
+
+        h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #4B5563;
+        }
+
+        .point {
+            padding: 8px 0;
+            color: #1F2937;
+        }
+
+        .number {
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        strong {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        a {
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #E5E7EB;
+            margin: 30px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563EB;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index-en.html" class="lang-toggle">Switch to English</a>
+
+    <div class="container">
+        <h1>自动驾驶论文每日速览 | Autonomous Driving Papers Daily (2026-12-12)</h1>
+
+<p>- 精选论文 | Selected Papers: 10</p>
+<p>- 过去7天相关论文总数 | Total Papers in Past 7 Days: 64</p>
+<p>- 生成时间 | Generated: 2026-12-12 01:19</p>
+<p>- <a href="index-en.html" target="_blank">Switch to English 切换到英文</a></p>
+
+<hr>
+
+
+<h3>1. Language2Drive: Do Vision-Language-Action Models Really Follow the Instructions in Autonomous Driving?</h3>
+
+<p><strong>作者</strong>: Zihan You, Zehua Fan, Wenqi Lyu, Aoqi Wang, Ni Wang et al. (22 authors)  |  <strong>机构</strong>: Tsinghua University, Southeast University, LiAuto, Hong Kong University of Science and Technology, Shanghai Jiao Tong University, University of Adelaide, Beijing Information Science and Technology University, Amazon, Beijing Jiaotong University, Wuhan University, Huazhong University of Science and Technology, University of Science and Technology of China, NIO, University of Texas at Austin, Chinese Academy of Sciences, HiThink Research, UIUC, University of Hong Kong, EPFL</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.16634v2" target="_blank">2610.16634v2</a> | <a href="https://arxiv.org/pdf/2610.16634v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-10-12  |  <strong>更新</strong>: 2026-12-10</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了评估视觉-语言-动作（VLA）模型是否真正遵循驾驶指令的问题，而不是默认使用预先学习的行为。关键洞察是引入了配对反事实单元（PCU），该单元在相同条件下测试模型执行两个互斥指令的能力，从而揭示了指令遵循的差异。</p>
+<p><strong>技术贡献</strong>: 本文实现了一个名为Language2Drive的基准，包括：（1）保持固定环境条件的PCU，同时变化指令；（2）机器可检查的成功标准，评估空间和时间合规性，而不是参考轨迹匹配；（3）定义了四个指令控制范围（原子动作、持续行为、场景引导、长期程序）。每个PCU通过严格的指令成功率（SISR）和反事实配对成功率（CFPS）指标来量化指令遵循能力。</p>
+<p><strong>结果与影响</strong>: 在使用CARLA模拟器进行的评估中，93.2%的成功执行未能在替代指令下实现成功对应，表明语言控制存在显著差距。例如，Alpamayo 1.5实现了100%的安全评分，但CFPS为0%，表明高驾驶评分与可靠的指令遵循不相关。</p>
+<p><strong>技术精髓</strong>: 通过采用配对反事实单元将指令成功与环境因素隔离，该基准揭示了驾驶能力与语言可控性之间的差异，93.2%的成功执行缺乏可行的替代方案。</p>
+
+<hr>
+
+<h3>2. Boosting Driving World Models with LiDAR Supervision</h3>
+
+<p><strong>作者</strong>: Stéphane Eilles-Chan Way, Nicolas Sereyjol-Garros, Renaud Marlet, Nermin Samet, Victor Besnier  |  <strong>机构</strong>: Valeo.ai, École Polytechnique, Univ Gustave Eiffel</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.17126v1" target="_blank">2612.17126v1</a> | <a href="https://arxiv.org/pdf/2612.17126v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-10</p>
+<p><strong>核心洞察</strong>: 本论文解决了驾驶世界模型中几何监督有限的问题，特别是在相机视野之外的区域，通过利用360° LiDAR数据。关键洞察是使用双流架构生成RGB视频和LiDAR范围图像，通过跨模态注意力提高视频生成质量，即使在推理期间没有LiDAR数据可用。</p>
+<p><strong>技术贡献</strong>: JoLI采用双流架构，主要包括两个组件：（1）使用raxel图的基于光线的表示来编码未来视图几何，提供空间显式运动指导；（2）轨迹对齐的AdaLN，根据每个RGB令牌对应的轨迹令牌调节每个RGB令牌。raxel图的计算为r = o + d，其中o是相机中心，d是单位视图方向，确保跨模态的精确对齐。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，JoLI实现了59的FVD，相比最强基线减少了43%的平均ADE。与现有驾驶世界模型相比，FVD也提高了34%，在视频质量和轨迹遵循方面显示出显著进步。该模型在各种驾驶数据集上表现出强大的零样本泛化能力。</p>
+<p><strong>技术精髓</strong>: 通过实现RGB和LiDAR流之间的基于光线的跨模态注意力，JoLI提高了视频生成质量13%，并减少了31%的轨迹遵循误差，实现了在推理期间无需LiDAR观察的优越性能。</p>
+
+<hr>
+
+<h3>3. BrainWAM: Action-Space Coordination of Semantic Priors and Predictive Dynamics for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Bing Zhan, Shuyao Shang, Shuo Lu, Yuan Xu, Zhao Wang et al. (9 authors)  |  <strong>机构</strong>: Chinese Academy of Sciences, LiAuto</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2608.12854v3" target="_blank">2608.12854v3</a> | <a href="https://arxiv.org/pdf/2608.12854v3" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-08-13  |  <strong>更新</strong>: 2026-12-08</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了在自动驾驶中将语义推理和预测动态集成的问题，这两者通常被分开处理。关键的洞察是将这两个方面解耦为专门的动作流，从而在不降低中介处理层的情况下，更有效地进行轨迹规划。</p>
+<p><strong>技术贡献</strong>: BrainWAM引入了两个主要组件：（1）胼胝体动作桥（CAB），用于语义和预测动作流之间的双向意图交换；（2）小脑意图融合（CIF），用于在轨迹解码之前整合这些意图。该架构使用联合去噪器处理轨迹意图（A ∈ R^T×d_a）和未来视频潜在（Z），重点保持观察帧潜在的干净条件。这通过直接引导动作生成来改善规划性能。</p>
+<p><strong>结果与影响</strong>: 在NAVSIM v1和v2数据集上，BrainWAM分别达到了89.5%和89.6%的PDMS，使用残差强化学习进一步提高到90.7%和90.6%。该方法还将推理延迟降低到单个NVIDIA RTX 5090 GPU上的98.67毫秒，使用两个GPU时为59.16毫秒，展示了相较于之前架构的显著效率提升。</p>
+<p><strong>技术精髓</strong>: 通过通过专门模块（CAB和CIF）解耦语义和预测动作流，BrainWAM在提高规划准确性1.2%的同时，将推理延迟从200毫秒降低到59.16毫秒，得益于并行处理。</p>
+
+<hr>
+
+<h3>4. Retrospection, Inspection and Prospection: Holistic Temporal Modeling for Vision-and-Language Navigation</h3>
+
+<p><strong>作者</strong>: Nan Song, Bozhou Zhang, Xiatian Zhu, Jiankang Deng, Li Zhang  |  <strong>机构</strong>: Fudan University, University of Surrey, Imperial College London</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13021v1" target="_blank">2612.13021v1</a> | <a href="https://arxiv.org/pdf/2612.13021v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-08</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了视觉与语言导航（VLN）中时间建模不足的问题，通过整合回顾和前瞻线索。关键技术洞察是使用记忆库来检索与动作相关的历史视觉标记，以及基于目标条件的未来预测机制，以预期未来视觉状态，使代理能够基于过去经验和未来预期做出明智决策。</p>
+<p><strong>技术贡献</strong>: TriPNav由三个主要组件组成：（1）基于记忆的回顾模块，维护长度为L的视觉标记记忆库，使代理能够使用当前视觉标记作为查询来查询过去观察；（2）目标条件的未来前瞻模块，采用可学习的未来查询，根据当前观察和导航目标预测未来视觉标记；（3）基于扩散的动作头，通过对历史和未来标记的连接进行条件生成连续轨迹，优化轨迹生成过程。</p>
+<p><strong>结果与影响</strong>: 在VLN-CE基准上，TriPNav实现了50.0%的导航成功率（SR），比之前最佳方法Reborn提高了5.0%。此外，它将平均导航误差（NE）降低至5.40，低于5.74，展示了在现实世界导航任务中的增强性能。</p>
+<p><strong>技术精髓</strong>: 通过将历史视觉标记的记忆库与目标条件的未来预测机制相结合，TriPNav使代理能够利用过去和预期的未来状态，在VLN-CE基准上实现了5.0%的导航成功率提升。</p>
+
+<hr>
+
+<h3>5. SRCE: Sensor-Relative Context Encoding for Ultra-Sparse LiDAR Object Detection</h3>
+
+<p><strong>作者</strong>: Xin Zhao, Kun Jiang, Mengmeng Yang, Diange Yang  |  <strong>机构</strong>: Tsinghua</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14576v1" target="_blank">2612.14576v1</a> | <a href="https://arxiv.org/pdf/2612.14576v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-09</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了在超稀疏LiDAR返回情况下检测远处物体的问题，这通常由于遮挡和空间采样有限而导致漏检。关键技术洞察是使用传感器相对上下文编码（SRCE）表示附近返回的空间关系，从而在仅有少数点可用时实现更好的特征提取。</p>
+<p><strong>技术贡献</strong>: SRCE采用三个主要组件：（1）共享编码器将传感器相对几何描述（内外分布和相对于附近表面的高度）映射到检测特征中，（2）条件残差融合模块在特定范围和计数条件下将这些描述符集成到主干特征中，以及（3）稀疏特征传播机制，使模型能够有效利用有限的观测。编码器处理2D径向分布和2D垂直高度数据，以增强检测性能。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，SRCE在40-50米距离内的汽车检测正确率提高了3.06%，行人检测提高了10.98%，返回次数为1到5次。每帧的假阳性从0.275降至0.256，行人的假阳性从0.565降至0.518，同时十类稀疏平均中心距离平均精度（AP）从7.66%提高到8.07%。</p>
+<p><strong>技术精髓</strong>: 通过编码稀疏LiDAR返回的局部几何关系相对于传感器原点，SRCE实现了对远处物体的更好检测，导致在超稀疏条件下行人检测准确率提高了10.98%。</p>
+
+<hr>
+
+<h3>6. DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling</h3>
+
+<p><strong>作者</strong>: Jiaming Liu, Xin Ye, Philip Jacobson, Sungheon Park, Liam Merino et al. (8 authors)  |  <strong>机构</strong>: Uber</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12541v1" target="_blank">2612.12541v1</a> | <a href="https://arxiv.org/pdf/2612.12541v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-08</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了自主驾驶中世界动作模型（WAMs）缺乏充分监督的问题，其中中间特征缺乏直接的语义和几何指导。关键技术洞察是引入一个插件视觉专家，利用冻结教师模型（DINOv3特征或度量深度）为未来表示提供明确的监督，从而提高规划准确性。</p>
+<p><strong>技术贡献</strong>: DriveMoT采用混合变换器（MoT）架构，由视频专家和动作专家组成，去噪未来视频潜在和自我轨迹。视觉专家根据两个专家的未来索引寄存器预测来自冻结教师的密集输出。具体而言，它使用大小为15×26的DINOv3特征和大小为288×512的DVGT-2度量深度来指导规划过程，从而提高对环境的语义理解，而不增加推理延迟。</p>
+<p><strong>结果与影响</strong>: 在NAVSIM数据集上，DriveMoT-DINO实现了41.0 EPDMS，比表现最佳的驾驶WAM提高了7.6%。在增加1,000小时驾驶视频后，性能提高至43.9 EPDMS。该模型还展示了在nuScenes上的零-shot规划能力和在HUGSIM中的闭环驾驶，展示了其对视觉干扰的鲁棒性。</p>
+<p><strong>技术精髓</strong>: 通过集成一个插件视觉专家，该专家从中间未来状态预测密集教师输出，DriveMoT在不增加推理延迟的情况下提高了规划准确性，在NAVSIM上实现了7.6%的性能提升。</p>
+
+<hr>
+
+<h3>7. GeoAuto: Output-Level Geometry Supervision for Driving VLAs</h3>
+
+<p><strong>作者</strong>: Feng Qiao, Wei Liu, Mingdian Liu, Chongruo Wu, Chenxi Lin et al. (13 authors)  |  <strong>机构</strong>: XPeng Motors, Washington University, UC Irvine</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15210v1" target="_blank">2612.15210v1</a> | <a href="https://arxiv.org/pdf/2612.15210v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-09</p>
+<p><strong>核心洞察</strong>: 该论文解决了视觉语言行动（VLA）模型中3D几何理解不足的问题，这些模型通常依赖外部几何输入。关键技术洞察是通过在输出级别监督几何，VLA可以直接从其视觉标记中学习预测3D信息，从而增强其空间意识，而无需额外的传感器输入。</p>
+<p><strong>技术贡献</strong>: GeoAuto在训练期间引入三个头部：（1）点头部从图像标记预测每个像素的3D位置，（2）占用头部生成覆盖±51.2米的类无关占用网格，以及（3）场景流头部估计体素位移。这些头部在训练后被移除，使VLA能够保持其原始架构和推理效率，同时直接从视觉数据学习3D结构。</p>
+<p><strong>结果与影响</strong>: 在没有自我状态的nuScenes数据集上，GeoAuto实现了0.49米的平均L2误差和0.09%的碰撞率，超越了所有比较方法。在Bench2Drive上记录了79.69的最高驾驶得分，并在NAVSIM上获得了最高的PDMS，显示出相对于基线方法的显著改进。</p>
+<p><strong>技术精髓</strong>: 通过要求VLA从自身视觉标记预测3D几何输出，GeoAuto消除了对外部几何输入的需求，实现了0.49米的平均L2误差，同时保持了原始模型的架构和推理效率。</p>
+
+<hr>
+
+<h3>8. DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing</h3>
+
+<p><strong>作者</strong>: Zirui Li, Zhiqi Mao, Dongming Wu, Qihang Huang, Zhan Chen et al. (9 authors)  |  <strong>机构</strong>: Nanyang Technological University, The Chinese University of Hong Kong</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16385v1" target="_blank">2612.16385v1</a> | <a href="https://arxiv.org/pdf/2612.16385v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-10</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了在不需要专家演示或反向传播的情况下修复自动驾驶策略的问题，这通常会导致其他驾驶场景的回归。关键的见解是使用权重空间编程（WSP），其中LLM代理直接编辑策略中的少数权重，以改善在特定失败情况下的性能，例如检测切入的车辆。</p>
+<p><strong>技术贡献</strong>: DriveSurgeon采用三个主要组件：（1）LLM代理通过分析可编辑权重和记录特征来诊断故障，（2）计算权重更新的闭式函数Δ = f(θe, R, y1:k)，其中θe是可编辑权重，R是记录，y1:k是先前回放的结果，（3）一个代理验证编辑，通过闭环回放和回归测试，确保编辑后的策略在改善故障场景的同时保持对普通路线的性能。</p>
+<p><strong>结果与影响</strong>: 在CARLA中，DriveSurgeon将驾驶策略在切入场景中的成功率从25.0%提高到83.3%，编辑了一个6900万参数策略的265个权重。此外，在141条普通路线上的成功率保持在93.6%，没有回归，展示了与传统微调方法相比的显著鲁棒性。</p>
+<p><strong>技术精髓</strong>: 通过允许LLM代理直接编辑冻结策略中的权重并通过闭环回放验证这些编辑，DriveSurgeon实现了针对性修复，增强了特定失败情况的性能，同时保持了整体驾驶性能。</p>
+
+<hr>
+
+<h3>9. OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering</h3>
+
+<p><strong>作者</strong>: Yiran Zhang, Hui Shi, Shanhe Lou, Chen Lv  |  <strong>机构</strong>: Nanyang Technological University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15629v1" target="_blank">2612.15629v1</a> | <a href="https://arxiv.org/pdf/2612.15629v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-09</p>
+<p><strong>核心洞察</strong>: 本文解决了在分布外（OOD）场景中预测不可靠的问题，传统模型无法有效泛化。关键技术洞察是使用对比学习生成反事实联合预测与规划（PnP）样本，使模型能够从负样本中学习，提高复杂交通情境下的决策能力。</p>
+<p><strong>技术贡献</strong>: 该框架由三个主要组件组成：（1）基于Stackelberg的顺序优化算法生成反事实PnP样本，（2）使用对比损失训练的神经网络（NN）编码器，处理正负样本，以及（3）重构真实数据集锚点的解码器。在推理过程中，根据对比相似度分数和重构误差过滤PnP候选，确保只选择良好表示的候选。</p>
+<p><strong>结果与影响</strong>: 所提出的方法在多个数据集（包括Argoverse 2、HighD和NuScenes）上实现了85.3%的整体成功完成率。这相比基线方法有显著提升，后者通常由于无法有效处理OOD场景而表现较差。</p>
+<p><strong>技术精髓</strong>: 通过Stackelberg优化生成反事实样本，该框架增强了模型区分可行与不可行计划的能力，在复杂交通环境中实现了85.3%的成功率。</p>
+
+<hr>
+
+<h3>10. AGT: Amodal 4D Reconstruction from Obstructed Driving Videos</h3>
+
+<p><strong>作者</strong>: Bodong Bi, Nuo Chen, Hongyu Xu, Xiaoqiang Kong, Baoru Huang et al. (8 authors)  |  <strong>机构</strong>: University of Michigan, Texas A&M University, General Motors, University of Liverpool</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12136v1" target="_blank">2612.12136v1</a> | <a href="https://arxiv.org/pdf/2612.12136v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-07</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了在驾驶视频中重建被遮挡区域的问题，这些区域通常因相机附着的遮挡物而产生伪影。关键技术洞察是通过掩蔽注意力分离观察区域和未观察区域，从而实现准确的几何恢复和遮挡区域的生成补全。</p>
+<p><strong>技术贡献</strong>: AGT采用三个主要组件：（1）使用掩蔽注意力进行模态几何恢复，从可见区域准确估计几何形状，（2）观察到的外观重建，仅在可见区域预测高斯属性，以及（3）使用基于扩散的方法对未观察区域进行生成补全。该架构处理N个输入帧，利用二进制遮挡物掩码定义可观察性，并在单次前向传递中输出相机姿态、深度图和高斯表示。</p>
+<p><strong>结果与影响</strong>: 在AmodalDrive数据集上，AGT相较于基线DGGT方法实现了3 dB的PSNR提升。它还成功地转移到其他数据集而无需微调，并在真实的野外驾驶视频中表现良好，显示重建场景与干净参考世界更一致。</p>
+<p><strong>技术精髓</strong>: 通过利用掩蔽注意力区分观察区域和未观察区域，AGT准确重建被遮挡的驾驶场景，实现了相较于现有方法3 dB的PSNR提升。</p>
+
+<hr>
+
+
+
+        <div class="footer">
+            <p>自动生成 | 数据来源: arXiv | 由 LLM 分析总结</p>
+            <p>2026-12-12 01:19</p>
+        </div>
+    </div>
+</body>
+</html>

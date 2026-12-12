@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Driving Papers Daily</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563EB;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10B981;
+        }
+
+        h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #4B5563;
+        }
+
+        .point {
+            padding: 8px 0;
+            color: #1F2937;
+        }
+
+        .number {
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        strong {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        a {
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #E5E7EB;
+            margin: 30px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563EB;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="lang-toggle">切换到中文</a>
+
+    <div class="container">
+        <h1>自动驾驶论文每日速览 | Autonomous Driving Papers Daily (2026-12-12)</h1>
+
+<p>- 精选论文 | Selected Papers: 10</p>
+<p>- 过去7天相关论文总数 | Total Papers in Past 7 Days: 64</p>
+<p>- 生成时间 | Generated: 2026-12-12 01:19</p>
+<p>- <a href="index.html" target="_blank">切换到中文 Switch to Chinese</a></p>
+
+<hr>
+
+
+<h3>1. Language2Drive: Do Vision-Language-Action Models Really Follow the Instructions in Autonomous Driving?</h3>
+
+<p><strong>Authors</strong>: Zihan You, Zehua Fan, Wenqi Lyu, Aoqi Wang, Ni Wang et al. (22 authors)  |  <strong>Affiliation</strong>: Tsinghua University, Southeast University, LiAuto, Hong Kong University of Science and Technology, Shanghai Jiao Tong University, University of Adelaide, Beijing Information Science and Technology University, Amazon, Beijing Jiaotong University, Wuhan University, Huazhong University of Science and Technology, University of Science and Technology of China, NIO, University of Texas at Austin, Chinese Academy of Sciences, HiThink Research, UIUC, University of Hong Kong, EPFL</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.16634v2" target="_blank">2610.16634v2</a> | <a href="https://arxiv.org/pdf/2610.16634v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-10-12  |  <strong>Updated</strong>: 2026-12-10</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of evaluating whether Vision-Language-Action (VLA) models genuinely follow driving instructions rather than defaulting to pre-learned behaviors. The key insight is the introduction of the Paired Counterfactual Unit (PCU), which tests the model's ability to execute two mutually exclusive instructions under identical conditions, revealing discrepancies in instruction adherence.</p>
+<p><strong>Key Contribution</strong>: The paper implements a benchmark called Language2Drive, which includes: (1) PCUs that maintain fixed environmental conditions while varying instructions, (2) machine-checkable success criteria that assess spatial and temporal compliance rather than reference trajectory matching, and (3) four defined scopes of instruction control (atomic actions, persistent behaviors, scene-grounded, long-horizon). Each PCU is evaluated with strict Instruction Success Rate (SISR) and Counterfactual Paired Success (CFPS) metrics to quantify instruction-following capability.</p>
+<p><strong>Result & Impact</strong>: In evaluations using the CARLA simulator, 93.2% of successful rollouts failed to achieve a successful counterpart under alternative instructions, indicating a significant gap in language control. For instance, Alpamayo 1.5 achieved a 100% Safety score but 0% CFPS, demonstrating that high driving scores do not correlate with reliable instruction adherence.</p>
+<p><strong>Technical Essence</strong>: By employing Paired Counterfactual Units to isolate instruction success from environmental factors, the benchmark reveals that driving competence does not equate to language controllability, as evidenced by 93.2% of successful executions lacking viable alternatives.</p>
+
+<hr>
+
+<h3>2. Boosting Driving World Models with LiDAR Supervision</h3>
+
+<p><strong>Authors</strong>: Stéphane Eilles-Chan Way, Nicolas Sereyjol-Garros, Renaud Marlet, Nermin Samet, Victor Besnier  |  <strong>Affiliation</strong>: Valeo.ai, École Polytechnique, Univ Gustave Eiffel</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.17126v1" target="_blank">2612.17126v1</a> | <a href="https://arxiv.org/pdf/2612.17126v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-10</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of limited geometric supervision in driving world models, particularly in areas outside the camera's field of view, by leveraging 360° LiDAR data. The key insight is the use of a dual-stream architecture that generates both RGB videos and LiDAR range images, allowing for improved video generation quality through cross-modal attention, even when LiDAR data is not available during inference.</p>
+<p><strong>Key Contribution</strong>: JoLI employs a dual-stream architecture with two main components: (1) a ray-based representation using raxel maps to encode future viewing geometry, which provides spatially explicit motion guidance, and (2) trajectory-aligned AdaLN that modulates each RGB token based on its corresponding trajectory token. The raxel maps are computed as r = o + d, where o is the camera center and d is the unit viewing direction, ensuring precise alignment across modalities.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, JoLI achieves an FVD of 59, reducing mean ADE by 43% compared to the strongest baseline. It also shows a 34% improvement in FVD over existing driving world models, demonstrating significant advancements in video quality and trajectory adherence. The model exhibits strong zero-shot generalization across various driving datasets.</p>
+<p><strong>Technical Essence</strong>: By implementing ray-based cross-modal attention between RGB and LiDAR streams, JoLI enhances video generation quality by 13% and reduces trajectory adherence error by 31%, achieving superior performance without requiring LiDAR observations during inference.</p>
+
+<hr>
+
+<h3>3. BrainWAM: Action-Space Coordination of Semantic Priors and Predictive Dynamics for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Bing Zhan, Shuyao Shang, Shuo Lu, Yuan Xu, Zhao Wang et al. (9 authors)  |  <strong>Affiliation</strong>: Chinese Academy of Sciences, LiAuto</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2608.12854v3" target="_blank">2608.12854v3</a> | <a href="https://arxiv.org/pdf/2608.12854v3" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-08-13  |  <strong>Updated</strong>: 2026-12-08</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of integrating semantic reasoning and predictive dynamics in autonomous driving, which are often treated separately. The key insight is the decoupling of these two aspects into specialized action streams, allowing for more effective trajectory planning by coordinating semantic and predictive information without degradation from intermediary processing layers.</p>
+<p><strong>Key Contribution</strong>: BrainWAM introduces two main components: (1) Callosal Action Bridge (CAB) for bidirectional intent exchange between semantic and predictive action streams, and (2) Cerebellar Intent Fusion (CIF) for integrating these intents before trajectory decoding. The architecture uses a joint denoiser to process trajectory intents (A ∈ R^T×d_a) and future video latents (Z), with a focus on maintaining clean conditions for observed-frame latents. This results in improved planning performance by directly guiding action generation from VLM features.</p>
+<p><strong>Result & Impact</strong>: On the NAVSIM v1 and v2 datasets, BrainWAM achieves 89.5% and 89.6% PDMS respectively, improving to 90.7% and 90.6% with residual reinforcement learning. The method also reduces inference latency to 98.67 ms on a single NVIDIA RTX 5090 GPU, and 59.16 ms with two GPUs, demonstrating significant efficiency gains over previous architectures.</p>
+<p><strong>Technical Essence</strong>: By decoupling semantic and predictive action streams through specialized modules (CAB and CIF), BrainWAM achieves a 1.2% increase in planning accuracy while reducing inference latency from 200 ms to 59.16 ms through parallel processing.</p>
+
+<hr>
+
+<h3>4. Retrospection, Inspection and Prospection: Holistic Temporal Modeling for Vision-and-Language Navigation</h3>
+
+<p><strong>Authors</strong>: Nan Song, Bozhou Zhang, Xiatian Zhu, Jiankang Deng, Li Zhang  |  <strong>Affiliation</strong>: Fudan University, University of Surrey, Imperial College London</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.13021v1" target="_blank">2612.13021v1</a> | <a href="https://arxiv.org/pdf/2612.13021v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-08</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of insufficient temporal modeling in Vision-and-Language Navigation (VLN) by integrating retrospective and prospective cues. The key insight is the use of a memory bank to retrieve action-relevant historical visual tokens and a goal-conditioned future prediction mechanism to anticipate future visual states, enabling the agent to make informed decisions based on both past experiences and future expectations.</p>
+<p><strong>Key Contribution</strong>: TriPNav consists of three main components: (1) A memory-based retrospection module that maintains a visual token memory bank of length L, allowing the agent to query past observations using current vision tokens as queries. (2) A goal-conditioned future prospection module that employs learnable future queries to predict future visual tokens based on current observations and navigation goals. (3) A diffusion-based action head that generates continuous trajectories by conditioning on concatenated historical and future tokens, optimizing the trajectory generation process through a flow-matching diffusion formulation.</p>
+<p><strong>Result & Impact</strong>: On the VLN-CE benchmark, TriPNav achieves a navigation success rate (SR) of 50.0%, an improvement of +5.0% over the previous best method, Reborn. Additionally, it reduces the average navigation error (NE) to 5.40, down from 5.74, demonstrating enhanced performance in real-world navigation tasks.</p>
+<p><strong>Technical Essence</strong>: By integrating a memory bank for historical visual tokens with a goal-conditioned future prediction mechanism, TriPNav enables the agent to leverage both past and anticipated future states, resulting in a +5.0% improvement in navigation success rate on the VLN-CE benchmark.</p>
+
+<hr>
+
+<h3>5. SRCE: Sensor-Relative Context Encoding for Ultra-Sparse LiDAR Object Detection</h3>
+
+<p><strong>Authors</strong>: Xin Zhao, Kun Jiang, Mengmeng Yang, Diange Yang  |  <strong>Affiliation</strong>: Tsinghua</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.14576v1" target="_blank">2612.14576v1</a> | <a href="https://arxiv.org/pdf/2612.14576v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-09</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of detecting distant objects with ultra-sparse LiDAR returns, which often leads to missed detections due to occlusion and limited spatial sampling. The key insight is the use of Sensor-Relative Context Encoding (SRCE) to represent the spatial relationships of nearby returns relative to the sensor, enabling better feature extraction even when only a few points are available.</p>
+<p><strong>Key Contribution</strong>: SRCE employs three main components: (1) a shared encoder that maps sensor-relative geometric descriptors (inward-outward distributions and height relative to nearby surfaces) into detection features, (2) a conditional residual fusion module that integrates these descriptors into the backbone features at specific range and count conditions, and (3) a sparse feature propagation mechanism that allows the model to leverage limited observations effectively. The encoder processes 2D radial distributions and 2D vertical height data to enhance detection performance.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, SRCE achieved a 3.06% increase in correct car detections and a 10.98% increase for pedestrians at distances of 40-50 m with one to five returns. The false positives per frame decreased from 0.275 to 0.256 for cars and from 0.565 to 0.518 for pedestrians, while the ten-class sparse mean center-distance average precision (AP) improved from 7.66% to 8.07%.</p>
+<p><strong>Technical Essence</strong>: By encoding local geometric relationships of sparse LiDAR returns relative to the sensor origin, SRCE enables improved detection of distant objects, resulting in a 10.98% increase in pedestrian detection accuracy under ultra-sparse conditions.</p>
+
+<hr>
+
+<h3>6. DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling</h3>
+
+<p><strong>Authors</strong>: Jiaming Liu, Xin Ye, Philip Jacobson, Sungheon Park, Liam Merino et al. (8 authors)  |  <strong>Affiliation</strong>: Uber</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12541v1" target="_blank">2612.12541v1</a> | <a href="https://arxiv.org/pdf/2612.12541v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-08</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inadequate supervision in world action models (WAMs) for autonomous driving, where intermediate features lack direct semantic and geometric guidance. The key insight is the introduction of a plug-in visual expert that utilizes frozen teacher models (DINOv3 features or metric depth) to provide explicit supervision to future representations, enhancing planning accuracy.</p>
+<p><strong>Key Contribution</strong>: DriveMoT employs a mixture of transformers (MoT) architecture, consisting of a video expert and an action expert that denoise future video latents and ego trajectories. The visual expert predicts dense outputs from frozen teachers based on future-indexed registers of the two experts. Specifically, it uses DINOv3 features of size 15×26 and DVGT-2 metric depth of size 288×512 to guide the planning process, improving the semantic understanding of the environment without adding inference latency.</p>
+<p><strong>Result & Impact</strong>: On the NAVSIM dataset, DriveMoT-DINO achieves 41.0 EPDMS, which is a 7.6% improvement over the best-performing driving WAM. After scaling with 1,000 additional hours of driving videos, the performance increases to 43.9 EPDMS. The model also demonstrates zero-shot planning capabilities on nuScenes and closed-loop driving in HUGSIM, showcasing its robustness against visual corruptions.</p>
+<p><strong>Technical Essence</strong>: By integrating a plug-in visual expert that predicts dense teacher outputs from intermediate future states, DriveMoT enhances planning accuracy without increasing inference latency, achieving a 7.6% performance gain on NAVSIM.</p>
+
+<hr>
+
+<h3>7. GeoAuto: Output-Level Geometry Supervision for Driving VLAs</h3>
+
+<p><strong>Authors</strong>: Feng Qiao, Wei Liu, Mingdian Liu, Chongruo Wu, Chenxi Lin et al. (13 authors)  |  <strong>Affiliation</strong>: XPeng Motors, Washington University, UC Irvine</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15210v1" target="_blank">2612.15210v1</a> | <a href="https://arxiv.org/pdf/2612.15210v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-09</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of insufficient 3D geometry understanding in Vision-Language-Action (VLA) models, which traditionally rely on external geometry inputs. The key insight is that by supervising geometry at the output level, the VLA can learn to predict 3D information directly from its visual tokens, enhancing its spatial awareness without additional sensor input.</p>
+<p><strong>Key Contribution</strong>: GeoAuto introduces three heads during training: (1) a point head predicting per-pixel 3D positions from image tokens, (2) an occupancy head generating a class-agnostic occupancy grid covering ±51.2m around the ego vehicle, and (3) a scene flow head estimating voxel displacement. These heads are removed post-training, allowing the VLA to maintain its original architecture and inference efficiency while learning 3D structure directly from visual data.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset without ego status, GeoAuto achieves an average L2 error of 0.49m and a collision rate of 0.09%, outperforming all compared methods. It also records the highest driving score of 79.69 on Bench2Drive and the highest PDMS on NAVSIM, demonstrating significant improvements over baseline methods.</p>
+<p><strong>Technical Essence</strong>: By requiring the VLA to predict 3D geometry outputs from its own visual tokens, GeoAuto eliminates the need for external geometry inputs, achieving a 0.49m average L2 error while maintaining the original model's architecture and inference efficiency.</p>
+
+<hr>
+
+<h3>8. DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing</h3>
+
+<p><strong>Authors</strong>: Zirui Li, Zhiqi Mao, Dongming Wu, Qihang Huang, Zhan Chen et al. (9 authors)  |  <strong>Affiliation</strong>: Nanyang Technological University, The Chinese University of Hong Kong</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.16385v1" target="_blank">2612.16385v1</a> | <a href="https://arxiv.org/pdf/2612.16385v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-10</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of repairing autonomous driving policies without requiring expert demonstrations or backpropagation, which often leads to regression in other driving scenarios. The key insight is the use of weight-space programming (WSP) where an LLM agent directly edits a few weights in the policy to improve performance in specific failure cases, such as detecting cut-in vehicles.</p>
+<p><strong>Key Contribution</strong>: DriveSurgeon employs three main components: (1) An LLM agent that diagnoses failures by analyzing editable weights and recorded features, (2) A closed-form function to compute weight updates, Δ = f(θe, R, y1:k), where θe are editable weights, R are recordings, and y1:k are results from prior rollouts, (3) A broker that validates the edits through closed-loop rollouts and regression tests, ensuring that the edited policy maintains performance on ordinary routes while improving on failure scenarios.</p>
+<p><strong>Result & Impact</strong>: In CARLA, DriveSurgeon improved the success rate of a driving policy from 25.0% to 83.3% on cut-in scenarios after editing 265 weights of a 69M parameter policy. Additionally, it maintained a 93.6% success rate on 141 ordinary routes, with no regressions, demonstrating significant robustness compared to traditional fine-tuning methods.</p>
+<p><strong>Technical Essence</strong>: By allowing an LLM agent to edit weights directly in a frozen policy and validating these edits through closed-loop rollouts, DriveSurgeon achieves targeted repairs that enhance specific failure cases while preserving overall driving performance.</p>
+
+<hr>
+
+<h3>9. OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering</h3>
+
+<p><strong>Authors</strong>: Yiran Zhang, Hui Shi, Shanhe Lou, Chen Lv  |  <strong>Affiliation</strong>: Nanyang Technological University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.15629v1" target="_blank">2612.15629v1</a> | <a href="https://arxiv.org/pdf/2612.15629v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-09</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of unreliable predictions in out-of-distribution (OOD) scenarios for autonomous driving, where traditional models fail to generalize. The key insight is the use of contrastive learning to generate counterfactual joint prediction-and-planning (PnP) samples, which allows the model to learn from negative examples and improve decision-making in complex traffic situations.</p>
+<p><strong>Key Contribution</strong>: The framework consists of three main components: (1) A Stackelberg-inspired sequential optimization algorithm generates counterfactual PnP samples, (2) A neural network (NN) encoder trained with contrastive loss on both positive and negative samples, and (3) A decoder that reconstructs anchors from the real dataset. During inference, PnP candidates are filtered based on their contrastive similarity scores and reconstruction errors, ensuring that only well-represented candidates are selected.</p>
+<p><strong>Result & Impact</strong>: The proposed method achieves an overall successful accomplishment rate of 85.3% across multiple datasets, including Argoverse 2, HighD, and NuScenes. This represents a significant improvement over baseline methods, which typically achieve lower rates due to their inability to handle OOD scenarios effectively.</p>
+<p><strong>Technical Essence</strong>: By generating counterfactual samples through Stackelberg optimization, the framework enhances the model's ability to discern between viable and non-viable plans, resulting in an 85.3% success rate in complex traffic environments.</p>
+
+<hr>
+
+<h3>10. AGT: Amodal 4D Reconstruction from Obstructed Driving Videos</h3>
+
+<p><strong>Authors</strong>: Bodong Bi, Nuo Chen, Hongyu Xu, Xiaoqiang Kong, Baoru Huang et al. (8 authors)  |  <strong>Affiliation</strong>: University of Michigan, Texas A&M University, General Motors, University of Liverpool</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.12136v1" target="_blank">2612.12136v1</a> | <a href="https://arxiv.org/pdf/2612.12136v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-07</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of reconstructing occluded regions in driving videos, which typically suffer from artifacts due to camera-attached obstructions. The key insight is the separation of observed and unobserved regions using masked attention, allowing for accurate geometry recovery and generative completion of occluded areas.</p>
+<p><strong>Key Contribution</strong>: AGT employs three main components: (1) Amodal geometry recovery using masked attention to accurately estimate geometry from visible regions, (2) Observed appearance reconstruction that predicts Gaussian attributes only in visible areas, and (3) Generative completion for unobserved regions using diffusion-based methods. The architecture processes N input frames, leveraging a binary occluder mask to define observability, and outputs camera poses, depth maps, and Gaussian representations in a single forward pass.</p>
+<p><strong>Result & Impact</strong>: On the AmodalDrive dataset, AGT achieves a PSNR improvement of 3 dB over the baseline DGGT method. It also demonstrates successful transferability to other datasets without fine-tuning and performs well on real in-the-wild driving videos, showing that reconstructed scenes are more consistent with clean reference worlds.</p>
+<p><strong>Technical Essence</strong>: By utilizing masked attention to differentiate between observed and unobserved regions, AGT reconstructs occluded driving scenes accurately, resulting in a 3 dB PSNR improvement over existing methods.</p>
+
+<hr>
+
+
+        <div class="footer">
+            <p>Auto-generated | Source: arXiv | Analyzed by LLM</p>
+            <p>2026-12-12 01:19</p>
+        </div>
+    </div>
+</body>
+</html>
