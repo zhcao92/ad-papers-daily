@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Driving Papers Daily</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563EB;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10B981;
+        }
+
+        h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #4B5563;
+        }
+
+        .point {
+            padding: 8px 0;
+            color: #1F2937;
+        }
+
+        .number {
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        strong {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        a {
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #E5E7EB;
+            margin: 30px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563EB;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="lang-toggle">切换到中文</a>
+
+    <div class="container">
+        <h1>自动驾驶论文每日速览 | Autonomous Driving Papers Daily (2026-12-18)</h1>
+
+<p>- 精选论文 | Selected Papers: 10</p>
+<p>- 过去7天相关论文总数 | Total Papers in Past 7 Days: 69</p>
+<p>- 生成时间 | Generated: 2026-12-18 14:49</p>
+<p>- <a href="index.html" target="_blank">切换到中文 Switch to Chinese</a></p>
+
+<hr>
+
+
+<h3>1. Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Yuxiao Chen, Maximilian Igl, Peter Karkus, Alexander Naumann, Jef Packer et al. (10 authors)  |  <strong>Affiliation</strong>: NVIDIA, EPFL, Stanford</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.29249v1" target="_blank">2612.29249v1</a> | <a href="https://arxiv.org/pdf/2612.29249v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-17</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of compounding errors in autonomous vehicle policies during deployment, which often leads to failures in unobserved states. The key insight is the introduction of Corrected Self-Distillation (CSD) that allows the policy to adaptively correct its plans based on real-time feedback from the environment, significantly enhancing its robustness in dynamic scenarios.</p>
+<p><strong>Key Contribution</strong>: The authors develop a closed-loop training infrastructure called AlpaGym, which integrates two main components: (1) Corrected Self-Distillation (CSD) that generates targets from the policy's own plans, correcting failed plans using gradient-based perturbations, and (2) a policy-gradient method called Flow-GRPO that optimizes the policy using its own sampled actions. CSD operates by deriving trajectory constraints from custom rewards, while Flow-GRPO improves performance by maximizing the likelihood of successful actions sampled from the policy's distribution.</p>
+<p><strong>Result & Impact</strong>: In the AlpaSim environment, the proposed R-CSD method increases the average distance traveled per incident by 2.6× compared to the baseline behavior cloning policy, achieving a distance of 16.96 km per infraction. Additionally, it improves the success rate in stop sign scenarios by 6×, with less than 3% of the compute budget used compared to the original behavior cloning training.</p>
+<p><strong>Technical Essence</strong>: By employing Corrected Self-Distillation to adaptively retarget failed plans based on real-time feedback, the system achieves a 2.6× increase in distance traveled per incident while maintaining a low compute overhead.</p>
+
+<hr>
+
+<h3>2. VLAAD: Learning Collision-Aware Representations from Driving Failures for Closed-Loop Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Alexander Koran, Aman Sidhu, Dimitrios Sinodinos, Hadi Hojjati, Takuya Nanri et al. (7 authors)  |  <strong>Affiliation</strong>: McGill, Mila, Nissan</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2603.25946v2" target="_blank">2603.25946v2</a> | <a href="https://arxiv.org/pdf/2603.25946v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-03-26  |  <strong>Updated</strong>: 2026-12-14</p>
+<p><strong>Core Insight</strong>: This paper solves the issue of high collision rates in closed-loop autonomous driving systems, which account for the majority of infractions. The key insight is to leverage recorded driving failures to train a collision-aware module, VLAAD, that enhances the decision-making capabilities of existing end-to-end driving agents by providing them with a reliable collision risk signal.</p>
+<p><strong>Key Contribution</strong>: VLAAD consists of a frozen PE-Core visual encoder producing 1024-dimensional features, a lightweight MLP adapter that refines these features to 256 dimensions, and a linear collision classifier that outputs a collision logit for each video snippet. The training employs multiple-instance learning (MIL) to focus on high-salience temporal segments, optimizing the loss function with binary cross-entropy, cosine caption alignment, and a contrastive term, enabling precise localization of collision risks.</p>
+<p><strong>Result & Impact</strong>: On the CARLA-Collide dataset, VLAAD achieves a frame-level AUROC of 0.918, surpassing the baseline of 0.898. When integrated with TF++, LEAD, and SimLingo, mean driving scores improve from 8.27 to 11.08, and collision rates decrease from 0.507 to 0.403 collisions per kilometer, demonstrating significant enhancements in closed-loop driving performance.</p>
+<p><strong>Technical Essence</strong>: By employing multiple-instance learning to refine collision risk signals from multimodal driving videos, VLAAD enables pretrained driving agents to achieve a 34% reduction in collision rates while improving driving scores by 34% on the CARLA Leaderboard.</p>
+
+<hr>
+
+<h3>3. MARCS: Multi-Agent Reasoning for CARLA Simulations of Autonomous Driving from the Waymo Open Motion Dataset</h3>
+
+<p><strong>Authors</strong>: Nitya Narahari, Prerana Somarapu, Ayush Pandey  |  <strong>Affiliation</strong>: University of California, Merced</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.22690v1" target="_blank">2612.22690v1</a> | <a href="https://arxiv.org/pdf/2612.22690v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-14</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inefficient scenario generation for autonomous driving simulations by automating the conversion of real driving data into executable simulation scripts. The key insight is the use of a multi-agent pipeline that leverages the Waymo Open Motion Dataset's natural language annotations to systematically extract and structure scenario details, ensuring accurate and diverse simulation environments.</p>
+<p><strong>Key Contribution</strong>: The MARCS pipeline consists of five key modules: (1) Metadata extraction from WOMD-Reasoning JSON files into a YAML format, (2) Four LLM agents (environment, ego vehicle, surrounding vehicles, interactions) that sequentially fill the YAML based on specific Q&A, (3) A rule-based step that converts the completed YAML into a simulation specification, (4) A Scenic program generator that utilizes a library of verified driving behaviors, and (5) Validation steps ensuring each YAML section remains intact and correct throughout the process.</p>
+<p><strong>Result & Impact</strong>: The MARCS pipeline was evaluated on 46 four-way junction scenarios, achieving correct yielding behavior in 25 out of 26 cases requiring yielding. Compared to baseline methods, MARCS outperformed zero-shot and few-shot Scenic code generation, which had only 1% and 11% syntactically correct outputs, respectively, demonstrating a significant improvement in reliability and accuracy of generated scenarios.</p>
+<p><strong>Technical Essence</strong>: By employing a multi-agent architecture that systematically extracts and verifies scenario details from real driving data, MARCS achieves a substantial increase in the accuracy of simulation scripts, reducing the error rate of generated scenarios from 99% to below 10%.</p>
+
+<hr>
+
+<h3>4. Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Deqing Liu, Yinfeng Gao, Xueyi Liu, Yiqing Zhang, Xun Yang et al. (13 authors)  |  <strong>Affiliation</strong>: CAS, UCAS, Guangzhou Zaofu Intelligent Technology</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.17955v2" target="_blank">2612.17955v2</a> | <a href="https://arxiv.org/pdf/2612.17955v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-11  |  <strong>Updated</strong>: 2026-12-15</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of closed-loop distribution shift in autonomous driving, where small prediction errors can lead to safety-critical failures. The key insight is leveraging expert takeover data to correct these failures without unsafe trial-and-error, allowing for targeted learning from specific failure states.</p>
+<p><strong>Key Contribution</strong>: The framework, TD-SRFT, consists of three main components: (1) a takeover-triggered collector that captures diverse policy-conditioned failures, (2) expert-anchored supervised fine-tuning (SFT) that stabilizes learning with a loss function defined as Li = λ SmoothL1(τˆ, τE) + I λ - logπ(ℓE | x), and (3) a competence-aware optimization and data adaptation (CODA) mechanism that dynamically regulates reinforcement learning (RL) updates based on the policy's evolving competence and prioritizes underperforming scenarios.</p>
+<p><strong>Result & Impact</strong>: On the Bench2Drive dataset, the post-trained SimLingo policy achieves 91.41 DS and 77.78% SR, outperforming previous VLA driving methods. Additionally, the framework reduces failed-route rates by 73% for SimLingo and 66% for TFv5, demonstrating significant improvements over baseline methods.</p>
+<p><strong>Technical Essence</strong>: By integrating expert-anchored SFT with a sample-level RL gate that activates only under meaningful comparative signals, TD-SRFT achieves a dynamic balance between imitation and exploration, resulting in a 73% reduction in failed-route rates during closed-loop evaluations.</p>
+
+<hr>
+
+<h3>5. FlowGuide: Future Motion-Aware Attention with Hazard Anticipation for Monocular End-to-End Driving</h3>
+
+<p><strong>Authors</strong>: Mona Mirzaie, Julie Stephany Berrio-Perez, Bodo Rosenhahn  |  <strong>Affiliation</strong>: Leibniz University Hannover, University of Queensland</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.27577v1" target="_blank">2612.27577v1</a> | <a href="https://arxiv.org/pdf/2612.27577v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-16</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of insufficient hazard anticipation in monocular end-to-end driving systems. The key insight is the use of predicted future optical flow to guide attention towards dynamic traffic participants, allowing the model to brake proactively rather than reactively, as demonstrated when FlowGuide anticipates a cyclist's movement 2 seconds in advance.</p>
+<p><strong>Key Contribution</strong>: FlowGuide consists of three main components: (1) a flow branch that predicts multi-scale future optical flow using RAFT, supervised on flows from the next 4 frames, (2) a hazard head that estimates the probability of an expert brake event based on the predicted motion, and (3) a trajectory and control branch that integrates flow-guided attention to influence steering and braking decisions. The attention map is computed as αflow = softmax(ψ(Fflow)), where Fflow is derived from the observed flow, and the control features are weighted accordingly.</p>
+<p><strong>Result & Impact</strong>: In closed-loop evaluations on the LAV and Longest6 benchmarks, FlowGuide improves the driving score by 28% and reduces the infraction score by 24%, resulting in 57% fewer collisions with moving actors and 63% fewer with cyclists compared to the baseline TCP model. This demonstrates a significant enhancement in safety and interpretability without additional sensors.</p>
+<p><strong>Technical Essence</strong>: By forecasting future optical flow and using it to guide attention towards critical traffic actors, FlowGuide achieves a 28% increase in driving score and a 57% reduction in collisions compared to traditional monocular driving models.</p>
+
+<hr>
+
+<h3>6. ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Miaoxin Shen, Yunong Mao, Lei He  |  <strong>Affiliation</strong>: Tsinghua, University of Chinese Academy of Sciences, Inner Mongolia University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.20007v1" target="_blank">2612.20007v1</a> | <a href="https://arxiv.org/pdf/2612.20007v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-12</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of unreliable off-trajectory rendering in autonomous driving, which often leads to occlusions and artifacts due to sparse geometry. The key insight is the use of complementary Gaussian seeding to enhance geometric representation, allowing for more accurate extrapolation of views beyond recorded trajectories.</p>
+<p><strong>Key Contribution</strong>: The framework consists of three main components: (1) Complementary Gaussian Seeding (Co-Seed) allocates initialization points based on local appearance complexity and depth, using a score combining edge and texture responses; (2) Reliable Depth Calibration (RDC) corrects local depth biases using a two-stage process that localizes unreliable regions and calibrates them with LiDAR anchors; (3) Surface-Guided Extrapolated Supervision (SurfGuide) generates RGB-D supervision by preserving surface boundaries and resolving visibility for target views, ensuring consistent geometry across extrapolated views.</p>
+<p><strong>Result & Impact</strong>: On the Waymo Open Dataset, ROS-EVS achieved a 5.2% improvement in extrapolation performance compared to existing methods, ranking first across six direction-distance settings. In qualitative evaluations, it consistently outperformed baselines like OmniRe and PVG, demonstrating superior off-trajectory rendering quality.</p>
+<p><strong>Technical Essence</strong>: By employing complementary Gaussian seeding to adaptively allocate initialization points based on local appearance complexity, ROS-EVS enhances geometric representation, resulting in a 5.2% improvement in extrapolation accuracy over existing methods.</p>
+
+<hr>
+
+<h3>7. Objectness-Guided Adaptive Patch Tokenization for Efficient 3D Object Detection and Tracking</h3>
+
+<p><strong>Authors</strong>: Theo Zimmermann, Markus Käppeler, Abhinav Valada  |  <strong>Affiliation</strong>: University of Freiburg</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28607v1" target="_blank">2612.28607v1</a> | <a href="https://arxiv.org/pdf/2612.28607v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-17</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of high computational costs in 3D object detection caused by uniform patch tokenization in ViTs, which leads to unnecessary processing of background regions. The key insight is the use of an objectness-guided adaptive tokenization strategy that allocates fine patches to object regions and coarser patches to background, significantly reducing the number of tokens processed.</p>
+<p><strong>Key Contribution</strong>: FocusFormer3D employs three main components: (1) A learned objectness heatmap generated from a convolutional encoder-decoder, which predicts object presence across the image, (2) An adaptive quadtree splitting mechanism that dynamically sizes patches based on the heatmap, allowing for fine patches (e.g., 16x16) in object areas and coarse patches (e.g., 64x64) in background regions, and (3) A reconstruction module that combines these mixed-size tokens into a multi-scale feature representation, mathematically equivalent to a Simple Feature Pyramid Network (SimFPN) but with 59.9% lower latency.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, FocusFormer3D achieves a latency reduction from 756ms to 224ms while processing 3072 tokens down to 376 tokens, resulting in a minimal drop of 0.7 NDS (from 66.5 to 65.8). Compared to the baseline Sparse4Dv3, it provides a 3.4× speedup with only a slight accuracy trade-off, demonstrating significant efficiency gains in real-time applications.</p>
+<p><strong>Technical Essence</strong>: By utilizing an objectness heatmap to guide quadtree-based adaptive tokenization, FocusFormer3D reduces the token count by 8.2×, achieving a 3.4× speedup in inference time while maintaining competitive accuracy.</p>
+
+<hr>
+
+<h3>8. GMWorld: Geometry-Aware Multimodal Generation for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Jinlong Wang, Yuang Jia, Junhong Lin, Linhui Wang, Siyuan Lu et al. (8 authors)  |  <strong>Affiliation</strong>: Peking University, Yinwang Intelligent Technology</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28461v1" target="_blank">2612.28461v1</a> | <a href="https://arxiv.org/pdf/2612.28461v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-17</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of cross-modal correspondence ambiguity in autonomous driving data generation, which arises from differences in sensor projections and sampling. The key insight is the introduction of a Ray Geometry Prior (RGP) that constructs geometric candidates to facilitate accurate information exchange between camera and LiDAR modalities, thereby enhancing the fidelity of generated data.</p>
+<p><strong>Key Contribution</strong>: GMWorld incorporates three main components: (1) Ray Geometry Prior (RGP) constructs geometric candidates based on ray tracing principles, (2) Bidirectional Geometric Interaction (BGI) selects and transfers complementary information between modalities using a shared attention mechanism, and (3) Reliability-aware Geometric Refinement (RGR) adjusts candidate weights and modulates message strength to ensure high fidelity. The architecture operates on 256×256 input images and 512×512 LiDAR point clouds, optimizing cross-modal consistency.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, GMWorld achieves an FID/FVD of 2.72/8.83 for video generation, and an MMD/JSD of 0.13×10⁻⁴/0.027 for point-cloud generation. It also reports an aggregate cross-modal consistency score (XMC) of 75.83, significantly outperforming baseline methods like UniDriveDreamer and OmniGen, which highlights its effectiveness in improving downstream perception tasks.</p>
+<p><strong>Technical Essence</strong>: By employing Ray Geometry Prior to establish geometric candidates and utilizing Bidirectional Geometric Interaction for information exchange, GMWorld enhances cross-modal consistency, achieving a 75.83 XMC score compared to lower scores from existing methods.</p>
+
+<hr>
+
+<h3>9. Towards Robust Vision-Language Reasoning: A Multi-Stage Optimization Pipeline with Masked Diffusion Model</h3>
+
+<p><strong>Authors</strong>: Shunming Liu, Huaxiao Liu, Yajing Sun, Pei Huang  |  <strong>Affiliation</strong>: Jilin University, Yinwang Intelligent Technology, Chinese Academy of Sciences</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15238v2" target="_blank">2611.15238v2</a> | <a href="https://arxiv.org/pdf/2611.15238v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-11-11  |  <strong>Updated</strong>: 2026-12-17</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of hallucinations in trajectory predictions during autonomous driving, which can lead to unsafe driving decisions. The key insight is the introduction of a multi-stage optimization pipeline that enhances the model's ability to generate structured and accurate trajectory outputs by refining representations and leveraging metric-guided diversity filtering.</p>
+<p><strong>Key Contribution</strong>: The proposed optimization pipeline consists of three key stages: (1) Supervised Fine-Tuning (SFT) that employs trajectory discretization to eliminate noise from text serialization, (2) Reinforcement Learning (RL) that uses a diversity filtering mechanism based on pass-rate metrics to select optimal learning checkpoints, and (3) Dynamic Autonomous Driving Decoding (DAD) that adapts decoding strategies based on scene complexity, effectively balancing exploration and exploitation during inference.</p>
+<p><strong>Result & Impact</strong>: On the NAVSIM benchmark, MD-Drive achieves a 29.7% improvement over baseline models, with specific metrics showing +5.2% on trajectory prediction accuracy compared to autoregressive models. Additionally, it outperforms standard VLM baselines on the nuScenes and DriveCoT datasets, demonstrating superior performance in real-world driving scenarios.</p>
+<p><strong>Technical Essence</strong>: By integrating metric-guided diversity filtering during reinforcement learning, the model identifies high-quality learning checkpoints, resulting in a 29.7% increase in trajectory prediction accuracy and reducing hallucinations in complex driving scenarios.</p>
+
+<hr>
+
+<h3>10. JEPA-SIM: Render-Free Closed-Loop Driving Simulation</h3>
+
+<p><strong>Authors</strong>: Linqi Yang, Shengyi Chen, Mantang Guo, Xiaozhi Chen  |  <strong>Affiliation</strong>: Zhuoyu Technology</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.27831v1" target="_blank">2612.27831v1</a> | <a href="https://arxiv.org/pdf/2612.27831v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-17</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of high computational costs and artifacts in closed-loop driving simulations caused by rendering camera images. The key insight is to directly predict multi-camera features from a frozen encoder using historical feature data, executed ego motion, and scene layouts, thus eliminating the need for real-time rendering.</p>
+<p><strong>Key Contribution</strong>: JEPA-SIM employs three main components: (1) A frozen encoder that maps real images to spatial feature grids, (2) A learned predictor that generates the next observation using historical features, executed motion, and camera-space layouts, formulated as zˆ = f(zˆt−K+1:t, a, ℓ), where K is the number of context frames, and (3) Rollout training that uses its own predictions to refine future observations, allowing the predictor to learn from accumulated errors in a closed-loop setup.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, JEPA-SIM achieves a 10-18× speedup in observation generation compared to rendering-based simulators, with the lowest error on six out of seven consistency metrics. It also demonstrates an 8× observation-generation speedup on OpenScene, significantly enhancing planning consistency and reducing latency.</p>
+<p><strong>Technical Essence</strong>: By predicting camera features directly from historical data and ego motion without rendering, JEPA-SIM reduces observation generation time from hundreds of milliseconds to tens of milliseconds while maintaining high fidelity in driving simulations.</p>
+
+<hr>
+
+
+        <div class="footer">
+            <p>Auto-generated | Source: arXiv | Analyzed by LLM</p>
+            <p>2026-12-18 14:49</p>
+        </div>
+    </div>
+</body>
+</html>

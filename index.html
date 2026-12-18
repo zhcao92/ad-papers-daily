@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动驾驶论文每日速览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563EB;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10B981;
+        }
+
+        h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #4B5563;
+        }
+
+        .point {
+            padding: 8px 0;
+            color: #1F2937;
+        }
+
+        .number {
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        strong {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        a {
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #E5E7EB;
+            margin: 30px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563EB;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index-en.html" class="lang-toggle">Switch to English</a>
+
+    <div class="container">
+        <h1>自动驾驶论文每日速览 | Autonomous Driving Papers Daily (2026-12-18)</h1>
+
+<p>- 精选论文 | Selected Papers: 10</p>
+<p>- 过去7天相关论文总数 | Total Papers in Past 7 Days: 69</p>
+<p>- 生成时间 | Generated: 2026-12-18 14:49</p>
+<p>- <a href="index-en.html" target="_blank">Switch to English 切换到英文</a></p>
+
+<hr>
+
+
+<h3>1. Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Yuxiao Chen, Maximilian Igl, Peter Karkus, Alexander Naumann, Jef Packer et al. (10 authors)  |  <strong>机构</strong>: NVIDIA, EPFL, Stanford</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.29249v1" target="_blank">2612.29249v1</a> | <a href="https://arxiv.org/pdf/2612.29249v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-17</p>
+<p><strong>核心洞察</strong>: 本文解决了自主驾驶政策在部署过程中累积错误的问题，这通常导致在未观察到的状态下发生故障。关键技术洞察是引入了纠正自我蒸馏（CSD），使政策能够根据环境的实时反馈自适应地纠正其计划，从而显著增强其在动态场景中的鲁棒性。</p>
+<p><strong>技术贡献</strong>: 作者开发了一个名为AlpaGym的闭环训练基础设施，集成了两个主要组件：（1）纠正自我蒸馏（CSD），从政策自身的计划中生成目标，通过基于梯度的扰动纠正失败的计划；（2）一种名为Flow-GRPO的策略梯度方法，利用自身采样的动作优化政策。CSD通过从自定义奖励中推导轨迹约束来运行，而Flow-GRPO通过最大化成功动作的概率来提高性能。</p>
+<p><strong>结果与影响</strong>: 在AlpaSim环境中，提出的R-CSD方法将每次事件的平均行驶距离提高了2.6倍，相较于基线行为克隆政策，达到了每次违规16.96公里的距离。此外，在停车标志场景中的成功率提高了6倍，且使用的计算预算不到原始行为克隆训练的3%。</p>
+<p><strong>技术精髓</strong>: 通过采用纠正自我蒸馏根据实时反馈自适应地重新定位失败的计划，系统实现了每次事件行驶距离提高2.6倍，同时保持较低的计算开销。</p>
+
+<hr>
+
+<h3>2. VLAAD: Learning Collision-Aware Representations from Driving Failures for Closed-Loop Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Alexander Koran, Aman Sidhu, Dimitrios Sinodinos, Hadi Hojjati, Takuya Nanri et al. (7 authors)  |  <strong>机构</strong>: McGill, Mila, Nissan</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2603.25946v2" target="_blank">2603.25946v2</a> | <a href="https://arxiv.org/pdf/2603.25946v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-03-26  |  <strong>更新</strong>: 2026-12-14</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了闭环自动驾驶系统中高碰撞率的问题，这些碰撞占据了大多数违规行为。关键技术洞察是利用记录的驾驶失败训练一个碰撞感知模块VLAAD，从而增强现有端到端驾驶代理的决策能力，提供可靠的碰撞风险信号。</p>
+<p><strong>技术贡献</strong>: VLAAD由一个冻结的PE-Core视觉编码器（输出1024维特征）、一个轻量级MLP适配器（将特征精炼到256维）和一个线性碰撞分类器（为每个视频片段输出碰撞logit）组成。训练过程中采用多实例学习（MIL）聚焦于高显著性时间段，优化损失函数，包括二元交叉熵、余弦标题对齐和对比项，从而实现碰撞风险的精确定位。</p>
+<p><strong>结果与影响</strong>: 在CARLA-Collide数据集上，VLAAD实现了0.918的帧级AUROC，超过基线的0.898。当与TF++、LEAD和SimLingo集成时，平均驾驶分数从8.27提高到11.08，碰撞率从每公里0.507降低到0.403，显示出闭环驾驶性能的显著提升。</p>
+<p><strong>技术精髓</strong>: 通过采用多实例学习从多模态驾驶视频中提炼碰撞风险信号，VLAAD使预训练的驾驶代理在CARLA Leaderboard上实现了34%的碰撞率降低，同时驾驶分数提高了34%。</p>
+
+<hr>
+
+<h3>3. MARCS: Multi-Agent Reasoning for CARLA Simulations of Autonomous Driving from the Waymo Open Motion Dataset</h3>
+
+<p><strong>作者</strong>: Nitya Narahari, Prerana Somarapu, Ayush Pandey  |  <strong>机构</strong>: University of California, Merced</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.22690v1" target="_blank">2612.22690v1</a> | <a href="https://arxiv.org/pdf/2612.22690v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-14</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了自动驾驶模拟场景生成效率低下的问题，通过自动将真实驾驶数据转换为可执行的模拟脚本。关键技术洞察是利用多代理管道系统地提取和结构化场景细节，确保准确和多样化的模拟环境。</p>
+<p><strong>技术贡献</strong>: MARCS管道由五个关键模块组成：（1）从WOMD-Reasoning JSON文件提取元数据到YAML格式，（2）四个LLM代理（环境、主动车辆、周围车辆、交互）根据特定的问答顺序填充YAML，（3）将完成的YAML转换为模拟规范的规则基础步骤，（4）利用经过验证的驾驶行为库生成Scenic程序，以及（5）确保每个YAML部分在整个过程中保持完整和正确的验证步骤。</p>
+<p><strong>结果与影响</strong>: MARCS管道在46个四向交叉口场景中进行评估，在需要让行的26个案例中实现了25个案例的正确让行行为。与基线方法相比，MARCS超越了零样本和少样本Scenic代码生成，后者只有1%和11%的语法正确输出，展示了生成场景的可靠性和准确性显著提高。</p>
+<p><strong>技术精髓</strong>: 通过采用一种多代理架构，系统地从真实驾驶数据中提取和验证场景细节，MARCS将生成场景的错误率从99%降低到10%以下，实现了模拟脚本的准确性显著提高。</p>
+
+<hr>
+
+<h3>4. Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Deqing Liu, Yinfeng Gao, Xueyi Liu, Yiqing Zhang, Xun Yang et al. (13 authors)  |  <strong>机构</strong>: CAS, UCAS, Guangzhou Zaofu Intelligent Technology</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.17955v2" target="_blank">2612.17955v2</a> | <a href="https://arxiv.org/pdf/2612.17955v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-11  |  <strong>更新</strong>: 2026-12-15</p>
+<p><strong>核心洞察</strong>: 该论文解决了自主驾驶中闭环分布偏移的问题，其中小的预测误差可能导致安全关键的失败。关键技术洞察是利用专家接管数据来纠正这些失败，而无需不安全的试错，从而允许针对特定失败状态的有针对性学习。</p>
+<p><strong>技术贡献</strong>: 该框架TD-SRFT由三个主要组件组成：（1）触发接管的收集器，捕获多样化的策略条件失败；（2）专家锚定的监督微调（SFT），通过损失函数Li = λ SmoothL1(τˆ, τE) + I λ - logπ(ℓE | x) 稳定学习；（3）能力感知优化和数据适应（CODA）机制，根据策略的演变能力动态调节强化学习（RL）更新，并优先考虑表现不佳的场景。</p>
+<p><strong>结果与影响</strong>: 在Bench2Drive数据集上，后训练的SimLingo策略实现了91.41 DS和77.78% SR，超越了之前的VLA驾驶方法。此外，该框架使SimLingo的失败路线率降低了73%，TFv5降低了66%，显示出相对于基线方法的显著改进。</p>
+<p><strong>技术精髓</strong>: 通过将专家锚定的SFT与仅在有意义比较信号下激活的样本级RL门集成，TD-SRFT实现了模仿与探索之间的动态平衡，从而在闭环评估中实现了73%的失败路线率降低。</p>
+
+<hr>
+
+<h3>5. FlowGuide: Future Motion-Aware Attention with Hazard Anticipation for Monocular End-to-End Driving</h3>
+
+<p><strong>作者</strong>: Mona Mirzaie, Julie Stephany Berrio-Perez, Bodo Rosenhahn  |  <strong>机构</strong>: Leibniz University Hannover, University of Queensland</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.27577v1" target="_blank">2612.27577v1</a> | <a href="https://arxiv.org/pdf/2612.27577v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-16</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了单目端到端驾驶系统中对危险的预判不足的问题。关键技术洞察是使用预测的未来光流来引导注意力关注动态交通参与者，使模型能够主动刹车而非被动反应，正如FlowGuide在2秒前预判骑自行车者的移动所示。</p>
+<p><strong>技术贡献</strong>: FlowGuide由三个主要组件组成：（1）流分支，使用RAFT预测多尺度未来光流，并在接下来的4帧上进行监督；（2）危险头，根据预测的运动估计专家刹车事件的概率；（3）轨迹和控制分支，集成流引导的注意力以影响转向和刹车决策。注意力图通过αflow = softmax(ψ(Fflow))计算，其中Fflow源自观察到的流，并相应加权控制特征。</p>
+<p><strong>结果与影响</strong>: 在LAV和Longest6基准的闭环评估中，FlowGuide将驾驶得分提高了28%，并将违规得分降低了24%，与基线TCP模型相比，移动参与者的碰撞减少了57%，与骑自行车者的碰撞减少了63%。这表明在没有额外传感器的情况下，安全性和可解释性显著增强。</p>
+<p><strong>技术精髓</strong>: 通过预测未来光流并利用其引导注意力关注关键交通参与者，FlowGuide实现了驾驶得分提高28%和碰撞减少57%的显著效果，相较于传统的单目驾驶模型。</p>
+
+<hr>
+
+<h3>6. ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Miaoxin Shen, Yunong Mao, Lei He  |  <strong>机构</strong>: Tsinghua, University of Chinese Academy of Sciences, Inner Mongolia University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.20007v1" target="_blank">2612.20007v1</a> | <a href="https://arxiv.org/pdf/2612.20007v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-12</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了自动驾驶中不可靠的轨迹外渲染问题，这通常导致由于几何稀疏而产生的遮挡和伪影。关键技术洞察是使用互补高斯播种来增强几何表示，从而更准确地推断超出记录轨迹的视图。</p>
+<p><strong>技术贡献</strong>: 该框架由三个主要组成部分构成：（1）互补高斯播种（Co-Seed）根据局部外观复杂性和深度分配初始化点，使用结合边缘和纹理响应的评分；（2）可靠深度校准（RDC）使用两阶段过程纠正局部深度偏差，通过定位不可靠区域并使用激光雷达锚点进行校准；（3）表面引导外推监督（SurfGuide）通过保留表面边界和解决目标视图的可见性生成RGB-D监督，确保外推视图的一致几何。</p>
+<p><strong>结果与影响</strong>: 在Waymo开放数据集上，ROS-EVS在外推性能上比现有方法提高了5.2%，在六个方向-距离设置中排名第一。在定性评估中，它始终优于OmniRe和PVG等基线，展示了更优越的轨迹外渲染质量。</p>
+<p><strong>技术精髓</strong>: 通过采用互补高斯播种，根据局部外观复杂性自适应分配初始化点，ROS-EVS增强了几何表示，导致外推精度比现有方法提高了5.2%。</p>
+
+<hr>
+
+<h3>7. Objectness-Guided Adaptive Patch Tokenization for Efficient 3D Object Detection and Tracking</h3>
+
+<p><strong>作者</strong>: Theo Zimmermann, Markus Käppeler, Abhinav Valada  |  <strong>机构</strong>: University of Freiburg</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28607v1" target="_blank">2612.28607v1</a> | <a href="https://arxiv.org/pdf/2612.28607v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-17</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了3D目标检测中由于ViT均匀补丁标记化导致的高计算成本问题，这会导致对背景区域的不必要处理。关键洞察是使用基于物体性引导的自适应标记化策略，将细补丁分配给目标区域，将粗补丁分配给背景，从而显著减少处理的标记数量。</p>
+<p><strong>技术贡献</strong>: FocusFormer3D采用三个主要组件：（1）由卷积编码器-解码器生成的学习物体性热图，预测图像中的物体存在，（2）自适应四叉树分割机制，根据热图动态调整补丁大小，在目标区域使用细补丁（例如16x16），在背景区域使用粗补丁（例如64x64），（3）重建模块将这些混合大小的标记组合成多尺度特征表示，数学上等同于简单特征金字塔网络（SimFPN），但延迟降低了59.9%。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，FocusFormer3D将延迟从756ms降低到224ms，同时将3072个标记减少到376个，导致NDS仅下降0.7（从66.5降至65.8）。与基线Sparse4Dv3相比，它在保持竞争性准确度的同时提供了3.4×的速度提升，展示了实时应用中的显著效率提升。</p>
+<p><strong>技术精髓</strong>: 通过利用物体性热图引导四叉树自适应标记化，FocusFormer3D将标记数量减少了8.2×，在保持竞争性准确度的同时实现了3.4×的推理时间加速。</p>
+
+<hr>
+
+<h3>8. GMWorld: Geometry-Aware Multimodal Generation for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Jinlong Wang, Yuang Jia, Junhong Lin, Linhui Wang, Siyuan Lu et al. (8 authors)  |  <strong>机构</strong>: Peking University, Yinwang Intelligent Technology</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.28461v1" target="_blank">2612.28461v1</a> | <a href="https://arxiv.org/pdf/2612.28461v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-17</p>
+<p><strong>核心洞察</strong>: 本论文解决了自主驾驶数据生成中跨模态对应模糊的问题，该问题源于传感器投影和采样的差异。关键技术洞察是引入光线几何先验（RGP），构建几何候选，以促进相机和激光雷达模态之间的准确信息交换，从而提高生成数据的保真度。</p>
+<p><strong>技术贡献</strong>: GMWorld包含三个主要组件：（1）光线几何先验（RGP）基于光线追踪原理构建几何候选；（2）双向几何交互（BGI）使用共享注意机制选择和传递模态间的互补信息；（3）可靠性感知几何细化（RGR）调整候选权重并调节消息强度，以确保高保真度。该架构在256×256的输入图像和512×512的激光雷达点云上运行，优化跨模态一致性。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，GMWorld在视频生成中实现了2.72/8.83的FID/FVD，并在点云生成中实现了0.13×10⁻⁴/0.027的MMD/JSD。它还报告了75.83的跨模态一致性得分（XMC），显著超越了UniDriveDreamer和OmniGen等基线方法，突显了其在改善下游感知任务中的有效性。</p>
+<p><strong>技术精髓</strong>: 通过采用光线几何先验建立几何候选，并利用双向几何交互进行信息交换，GMWorld增强了跨模态一致性，实现了75.83的XMC得分，相较于现有方法的较低得分。</p>
+
+<hr>
+
+<h3>9. Towards Robust Vision-Language Reasoning: A Multi-Stage Optimization Pipeline with Masked Diffusion Model</h3>
+
+<p><strong>作者</strong>: Shunming Liu, Huaxiao Liu, Yajing Sun, Pei Huang  |  <strong>机构</strong>: Jilin University, Yinwang Intelligent Technology, Chinese Academy of Sciences</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.15238v2" target="_blank">2611.15238v2</a> | <a href="https://arxiv.org/pdf/2611.15238v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-11-11  |  <strong>更新</strong>: 2026-12-17</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了自主驾驶中轨迹预测的幻觉问题，这可能导致不安全的驾驶决策。关键洞察在于引入多阶段优化管道，增强模型生成结构化和准确轨迹输出的能力，通过细化表示和利用度量引导的多样性过滤。</p>
+<p><strong>技术贡献</strong>: 提出的优化管道由三个关键阶段组成：（1）监督微调（SFT），通过轨迹离散化消除文本序列化中的噪声；（2）强化学习（RL），利用基于通过率指标的多样性过滤机制选择最佳学习检查点；（3）动态自主驾驶解码（DAD），根据场景复杂性调整解码策略，有效平衡推理过程中的探索与利用。</p>
+<p><strong>结果与影响</strong>: 在NAVSIM基准测试中，MD-Drive相比基线模型实现了29.7%的提升，具体指标显示在轨迹预测准确性上比自回归模型提高了5.2%。此外，它在nuScenes和DriveCoT数据集上超越标准VLM基线，在真实驾驶场景中表现出色。</p>
+<p><strong>技术精髓</strong>: 通过在强化学习过程中集成度量引导的多样性过滤，模型识别高质量学习检查点，从而实现轨迹预测准确性提高29.7%，并减少复杂驾驶场景中的幻觉现象。</p>
+
+<hr>
+
+<h3>10. JEPA-SIM: Render-Free Closed-Loop Driving Simulation</h3>
+
+<p><strong>作者</strong>: Linqi Yang, Shengyi Chen, Mantang Guo, Xiaozhi Chen  |  <strong>机构</strong>: Zhuoyu Technology</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.27831v1" target="_blank">2612.27831v1</a> | <a href="https://arxiv.org/pdf/2612.27831v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-17</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了闭环驾驶仿真中由于渲染相机图像而导致的高计算成本和伪影问题。关键洞察是直接从冻结编码器预测多相机特征，使用历史特征数据、执行的自我运动和场景布局，从而消除实时渲染的需要。</p>
+<p><strong>技术贡献</strong>: JEPA-SIM采用三个主要组件：（1）一个冻结编码器，将真实图像映射到空间特征网格；（2）一个学习的预测器，使用历史特征、执行的运动和相机空间布局生成下一个观察，公式为zˆ = f(zˆt−K+1:t, a, ℓ)，其中K是上下文帧的数量；（3）回滚训练，利用自身的预测来细化未来的观察，使预测器能够从闭环设置中的累积误差中学习。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，JEPA-SIM与基于渲染的仿真器相比，实现了10-18倍的观察生成速度提升，并在七个一致性指标中六个指标上取得最低误差。在OpenScene上也展示了8倍的观察生成速度提升，显著增强了规划一致性并减少了延迟。</p>
+<p><strong>技术精髓</strong>: 通过直接从历史数据和自我运动中预测相机特征而无需渲染，JEPA-SIM将观察生成时间从数百毫秒减少到数十毫秒，同时保持高保真度的驾驶仿真。</p>
+
+<hr>
+
+
+
+        <div class="footer">
+            <p>自动生成 | 数据来源: arXiv | 由 LLM 分析总结</p>
+            <p>2026-12-18 14:49</p>
+        </div>
+    </div>
+</body>
+</html>
