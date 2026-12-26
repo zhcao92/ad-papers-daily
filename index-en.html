@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Driving Papers Daily</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563EB;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10B981;
+        }
+
+        h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #4B5563;
+        }
+
+        .point {
+            padding: 8px 0;
+            color: #1F2937;
+        }
+
+        .number {
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        strong {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        a {
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #E5E7EB;
+            margin: 30px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563EB;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="lang-toggle">切换到中文</a>
+
+    <div class="container">
+        <h1>自动驾驶论文每日速览 | Autonomous Driving Papers Daily (2026-12-26)</h1>
+
+<p>- 精选论文 | Selected Papers: 10</p>
+<p>- 过去7天相关论文总数 | Total Papers in Past 7 Days: 54</p>
+<p>- 生成时间 | Generated: 2026-12-26 14:47</p>
+<p>- <a href="index.html" target="_blank">切换到中文 Switch to Chinese</a></p>
+
+<hr>
+
+
+<h3>1. AutoRSI: Recursive Self-Improvement for End-to-End Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Jiwei Yang, Zhengxian Chen, Pengyi Xiao, Chaosheng Huang, Jun Li  |  <strong>Affiliation</strong>: Tsinghua University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34776v1" target="_blank">2612.34776v1</a> | <a href="https://arxiv.org/pdf/2612.34776v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-21</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of limited learning from static driving datasets in end-to-end autonomous driving systems. The key insight is the use of a Future Motion Encoder (FME) that maps current observations to future motion representations, allowing the planner to retrieve relevant past trajectories and improve decision-making without needing new driving data.</p>
+<p><strong>Key Contribution</strong>: AutoRSI employs three key components: (1) Future Motion Encoder (FME) that encodes 4-frame camera inputs into a 768-dimensional future motion representation, (2) Recursive Score Corrector (RSC) that adjusts candidate trajectory scores based on past selection errors, and (3) a memory module that retains verified trajectories for future rounds. Each planner iteratively updates its memory and corrector after simulation feedback, enhancing trajectory selection accuracy.</p>
+<p><strong>Result & Impact</strong>: On the NAVSIM benchmark, after four recursive updates, all planners achieved a mean PDMS above 96, with the highest being 96.3 PDMS and 92.4 EPDMS. This represents a performance increase of +1.69 PDMS over the baseline methods, demonstrating significant improvements in trajectory planning accuracy.</p>
+<p><strong>Technical Essence</strong>: By utilizing a Future Motion Encoder to map current observations into a latent space for trajectory retrieval, AutoRSI enables planners to iteratively learn from their own selection errors, resulting in a +1.69 PDMS improvement on the NAVSIM benchmark.</p>
+
+<hr>
+
+<h3>2. Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model</h3>
+
+<p><strong>Authors</strong>: Jipu Li, Shan Tian, Marco Diana, Ye Li, Helai Huang et al. (6 authors)  |  <strong>Affiliation</strong>: Politecnico di Torino, Central South University, Chongqing University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40652v1" target="_blank">2612.40652v1</a> | <a href="https://arxiv.org/pdf/2612.40652v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-24</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of insufficient interaction diversity in traffic simulations caused by homogeneous driving style assumptions, which leads to unrealistic behavior predictions. The key insight is the introduction of a Dual-Pathway Spatiotemporal Interaction Network that allows for the simultaneous modeling of diverse driving styles and their effects on multi-agent interactions, resulting in more authentic traffic scenarios.</p>
+<p><strong>Key Contribution</strong>: DIWM employs a Paired Recursive Architecture with two main components: (1) a Dual-Pathway Spatiotemporal Interaction Network that separates ordinary motion and intervention responses, and (2) a Compositional Style Modulation and Control Decomposition module that adjusts control commands based on distinct driving styles. The model uses a gated scalar adapter to transform style labels into control adjustments while maintaining factual consistency, enabling the generation of both factual and counterfactual trajectories from a shared initial state.</p>
+<p><strong>Result & Impact</strong>: On the Waymo Open Motion Dataset, DIWM achieves a 1.7 to 2.9 times increase in the detection of braking planner defects compared to homogeneous simulations. It also shows the lowest behavioral distribution discrepancy and follower trajectory error, outperforming existing models in factual accuracy and interaction propagation, thus enhancing the reliability of safety testing in autonomous driving.</p>
+<p><strong>Technical Essence</strong>: By utilizing a Dual-Pathway Spatiotemporal Interaction Network to model both factual and counterfactual traffic worlds with heterogeneous driving styles, DIWM effectively triples the diversity of interaction outcomes while preserving factual consistency.</p>
+
+<hr>
+
+<h3>3. MapLightning: Online Vectorized HD Map Construction with 1D Map Tokens</h3>
+
+<p><strong>Authors</strong>: Shen Zheng, Anurag Ghosh, Mani Ramanagopal, Srinivasa Narasimhan  |  <strong>Affiliation</strong>: Carnegie Mellon University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.01905v2" target="_blank">2610.01905v2</a> | <a href="https://arxiv.org/pdf/2610.01905v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-10-01  |  <strong>Updated</strong>: 2026-12-22</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inefficiency in HD map construction by replacing dense BEV grids with 1D map tokens, which reduces memory usage and processing time. The key insight is the use of self-attention to aggregate multi-view image features into a compact representation, allowing for real-time updates without calibration errors.</p>
+<p><strong>Key Contribution</strong>: MapLightning employs three main components: (1) a flat image-token embedding that flattens multi-view image features into N=TC×H×W tokens, augmented with learned positional, camera, and time embeddings, (2) a self-attention mapper that concatenates K=1,200 learnable map tokens with image tokens, enabling joint refinement across views, and (3) a map decoder that utilizes full attention on the compact map tokens, achieving a significant reduction in intermediate tokens from 20,000 to 1,200.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, MapLightning achieves 68.5 mAP, surpassing MapTRv2 by +10.1 mAP, while running at 40+ FPS, which is 1.73× faster than the baseline. Additionally, it uses 53% less component-wise memory, demonstrating substantial efficiency gains in online vectorized HD map construction.</p>
+<p><strong>Technical Essence</strong>: By utilizing self-attention to jointly refine image and map tokens, MapLightning reduces the intermediate representation size from 20,000 to 1,200 tokens, enabling a 1.73× faster inference rate while maintaining high accuracy.</p>
+
+<hr>
+
+<h3>4. Polarity-Aware Interactive Routing for VLA-Based Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Xin Li, Changmook Kang  |  <strong>Affiliation</strong>: Hanyang University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40282v1" target="_blank">2612.40282v1</a> | <a href="https://arxiv.org/pdf/2612.40282v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-24</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inadequate interaction modeling between ego motion and dynamic road geometry in autonomous driving, which can lead to trajectory planning failures. The key insight is the introduction of Polarity-Aware Interactive Routing (PAIR), which explicitly models dynamic-geometry interactions across multiple future horizons, allowing for more accurate trajectory planning in complex driving scenarios.</p>
+<p><strong>Key Contribution</strong>: PAIR operates through three main components: (1) Dynamic-geometry cross-interaction, where dynamic tokens are used as queries against geometric tokens to generate horizon-specific interaction representations; (2) Temporal difference features are computed to capture changes in interactions over time, including first- and second-order differences; (3) A soft routing mechanism that combines three polarity-specific representations (Stable, Conflict, Fade) using learned weights, allowing for adaptive interaction modeling based on ego state. The final output is a compact set of planner-facing interaction tokens injected into the latent CoT for trajectory generation.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, PAIR recovers 90% of trajectory compliance degradation compared to baseline methods, achieving a +5.2% improvement in drivable area compliance. In NAVSIM V2, PAIR consistently increases ego progress under both zero-shot and fine-tuned protocols, demonstrating significant gains in safety and compliance metrics without compromising overall motion comfort.</p>
+<p><strong>Technical Essence</strong>: By decomposing latent world states into polarity-specific interaction representations and applying soft routing based on ego-relative temporal semantics, PAIR achieves a substantial improvement in trajectory planning accuracy, recovering 90% of compliance degradation in complex driving scenarios.</p>
+
+<hr>
+
+<h3>5. GoForward: Geometry- and Observation-Grounded Feed-Forward 4D Gaussian Reconstruction for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Rui Yang, Peng Sun, Pei Liu, Lang Zhang, Mingyue Feng et al. (7 authors)  |  <strong>Affiliation</strong>: The Hong Kong University of Science and Technology, Leapmotor</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38685v1" target="_blank">2612.38685v1</a> | <a href="https://arxiv.org/pdf/2612.38685v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-23</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of low-fidelity scene reconstruction in dynamic driving environments, which often leads to blurred details and misaligned primitives. The key insight is the integration of geometry-grounded Gaussian predictions with observation-guided appearance recovery, allowing for the synthesis of high-fidelity novel views by leveraging depth priors and multi-view context.</p>
+<p><strong>Key Contribution</strong>: GOFORWARD consists of two main modules: (1) Geometry-Grounded Gaussian Head (GEOHEAD) predicts Gaussian attributes (center, rotation, scale, opacity) based on local surface geometry derived from a frozen VGGT-Ω backbone, ensuring structured 3D representations. (2) Observation-Guided Appearance Recovery (OBSREC) selectively blends source textures into the base rendering using depth and visibility cues, maintaining high-frequency details while avoiding ghosting artifacts. For example, it operates at 13.7ms overhead, ensuring real-time performance.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, GOFORWARD achieves a 68.5 NDS, which is +5.2% compared to the previous best methods. In the Waymo dataset, it shows a 72.5 mAPH, improving by +1.8. The system operates at 12 FPS on an A100 GPU, significantly enhancing real-time driving applications that require low latency.</p>
+<p><strong>Technical Essence</strong>: By anchoring Gaussian attributes to local surface geometry and selectively injecting high-frequency details from verified source views, GOFORWARD achieves coherent scene reconstruction and novel view synthesis with a reduction in latency to 13.7ms while maintaining high fidelity.</p>
+
+<hr>
+
+<h3>6. AutoSandbox: Driving Logs as Sandboxes for Efficient Reinforcement Learning of End-to-End Driving</h3>
+
+<p><strong>Authors</strong>: Zhidong Wang, Qihang Huang, Yangang Ren, Zirui Li, Zhan Chen et al. (7 authors)  |  <strong>Affiliation</strong>: Nanyang Technological University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38555v1" target="_blank">2612.38555v1</a> | <a href="https://arxiv.org/pdf/2612.38555v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-23</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inefficient reinforcement learning (RL) in end-to-end driving by utilizing driving logs as sandboxes for training. The key insight is converting expert driving logs into closed-loop tasks that allow the learner to interact with a reactive environment, thus avoiding biases from expert demonstrations and enabling scalable RL training without costly sensor rendering.</p>
+<p><strong>Key Contribution</strong>: The AutoSandbox framework consists of three main components: (1) Log closed-loop RL, which compiles annotated driving logs into replay-validated tasks with a reactive environment; (2) DMR-PPO (Decisive-Moment Restart PPO), which restarts training at critical moments to guide exploration without using expert actions; (3) A surrogate objective that optimizes a sandbox of tasks, allowing the policy to learn from its own actions while maintaining privileged annotations. This setup enables training with 90.4 driving score in 24 GPU-hours.</p>
+<p><strong>Result & Impact</strong>: On the Bench2Drive dataset, the proposed method achieves a success rate of 75.9%, surpassing the imitation baseline of 70.0%. Additionally, RL post-training of the TransFuser++ model improves its driving score from 84.2 to 89.8, demonstrating significant performance gains with efficient resource usage.</p>
+<p><strong>Technical Essence</strong>: By transforming expert driving logs into reactive sandbox tasks and employing DMR-PPO to restart learning at critical moments, the framework enables scalable RL training that achieves a 5.9% increase in driving score while reducing reliance on expert demonstrations.</p>
+
+<hr>
+
+<h3>7. RESBev: Making BEV Perception More Robust</h3>
+
+<p><strong>Authors</strong>: Lifeng Zhuo, Kefan Jin, Zhe Liu, Hesheng Wang  |  <strong>Affiliation</strong>: Shanghai Jiao Tong University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2603.09529v3" target="_blank">2603.09529v3</a> | <a href="https://arxiv.org/pdf/2603.09529v3" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-03-10  |  <strong>Updated</strong>: 2026-12-23</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of degraded BEV perception under sensor anomalies and adversarial attacks, which can lead to significant safety risks in autonomous driving. The key insight is the introduction of a latent dynamic predictor that models temporal transitions in BEV features, allowing for the reconstruction of corrupted observations by predicting clean features from historical data.</p>
+<p><strong>Key Contribution</strong>: The RESBev framework consists of two main modules: (1) a Semantic Prior Predictor that utilizes a Transformer-based latent dynamic predictor to generate a predicted BEV prior from historical features and ego-motion, processing a 200×200 BEV grid into 625 visual tokens; (2) an Anomaly Reconstructor that employs cross-attention to retrieve reliable information from current corrupted BEV features using the predicted prior as a query, effectively combining them through a learnable gate to produce a reconstructed feature for downstream tasks.</p>
+<p><strong>Result & Impact</strong>: Extensive experiments on the nuScenes dataset demonstrate that RESBev achieves a 28.27 IoU in vehicle segmentation under noise corruption, outperforming the baseline LSS model by 5.12 IoU. Additionally, it maintains a low latency of 50ms, making it suitable for real-time applications, compared to 200ms in traditional methods.</p>
+<p><strong>Technical Essence</strong>: By employing a latent dynamic predictor to forecast clean BEV features based on historical data, RESBev effectively reconstructs corrupted observations, leading to a 5.12 IoU improvement in vehicle segmentation performance.</p>
+
+<hr>
+
+<h3>8. TSLA: A Task-Specific Learning Adaptation for Semantic Segmentation on Autonomous Vehicles Platform</h3>
+
+<p><strong>Authors</strong>: Jun Liu, Zhenglun Kong, Pu Zhao, Weihao Zeng, Hao Tang et al. (12 authors)  |  <strong>Affiliation</strong>: Northeastern University, Carnegie Mellon University, University of Georgia, Knight Foundation School of Computing</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2508.12279v3" target="_blank">2508.12279v3</a> | <a href="https://arxiv.org/pdf/2508.12279v3" target="_blank">PDF</a>  |  <strong>Published</strong>: 2025-08-17  |  <strong>Updated</strong>: 2026-12-23</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of adapting semantic segmentation networks to varying computational resources in autonomous vehicles, specifically targeting the DRIVE PX 2 platform. The key insight is the implementation of a three-tier control mechanism that dynamically adjusts the model's width, depth, and kernel size based on hardware constraints and task requirements, ensuring optimal performance across diverse driving scenarios.</p>
+<p><strong>Key Contribution</strong>: The proposed method utilizes a three-tier control mechanism: (1) Width multiplier adjusts the number of channels in the convolutional layers, (2) Classifier depth modifies the number of layers in the classifier, and (3) Classifier kernel optimizes the size of convolutional kernels. For example, the model can scale from 0.57 to 1.90 GFLOPS by varying these parameters, allowing for tailored configurations that meet specific computational budgets and accuracy requirements for tasks like urban driving.</p>
+<p><strong>Result & Impact</strong>: Evaluated on the Cityscapes dataset, the method achieves a mean Intersection over Union (mIoU) improvement of +5.2% compared to baseline MobileNetV4 models while operating within a computational budget of 120 Giga operations per second. This adaptation allows for real-time processing at 30 FPS in urban scenarios, significantly enhancing the model's applicability in resource-constrained environments.</p>
+<p><strong>Technical Essence</strong>: By implementing a three-tier control mechanism that dynamically adjusts the model's width, depth, and kernel size, the framework achieves tailored configurations that optimize performance while reducing computational complexity from 1.90 GFLOPS to 0.57 GFLOPS for different driving scenarios.</p>
+
+<hr>
+
+<h3>9. Localized Conformal Safety Monitoring with Vision-Language Models for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Luís Marques, Rong Fang, Disha Kamale, Dmitry Berenson  |  <strong>Affiliation</strong>: University of Michigan</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.02765v2" target="_blank">2610.02765v2</a> | <a href="https://arxiv.org/pdf/2610.02765v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-10-02  |  <strong>Updated</strong>: 2026-12-22</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of unreliable safety predictions in autonomous driving by introducing a localized calibration method that adjusts uncertainty estimates based on the specific driving scene. The key insight is the use of Split Label-Localized Conformal Prediction (SLLCP) to upweight relevant past experiences, enhancing the accuracy of collision likelihood assessments in diverse scenarios.</p>
+<p><strong>Key Contribution</strong>: SLLCP operates in three main steps: (1) It calculates a nonconformity score for each trajectory based on the predicted safety likelihood, using the formula r(x,y) = 1 - p̂(y | x). (2) It identifies calibration examples that are similar to the current input, upweighting them to derive a localized threshold q(x) for safety predictions. (3) Finally, it generates a set-valued monitor Ĉ(x) that outputs safety predictions with probabilistic guarantees, ensuring P(UNSAFE ∉ Ĉ(X) | Y = UNSAFE) ≤ α.</p>
+<p><strong>Result & Impact</strong>: Evaluated on 15,321 CARLA trajectories, SLLCP achieved an 89.6% alarm rate on collision-causing trajectories with a Qwen3-VL-8B-Instruct backbone, compared to only 4.6% by the base VLM. Similarly, with a Cosmos-Reason2-8B backbone, it raised alarms on 88.4% of unsafe trajectories versus 39.1% for the baseline, demonstrating significant improvements in safety monitoring.</p>
+<p><strong>Technical Essence</strong>: By implementing localized calibration that upweights relevant past examples based on scene similarity, SLLCP increases the detection rate of unsafe trajectories from 4.6% to 89.6%, providing a robust safety monitoring mechanism for autonomous driving.</p>
+
+<hr>
+
+<h3>10. CSMapping: Scalable Crowdsourced Semantic Mapping with Generative Map Priors for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Zhijian Qiao, Zehuan Yu, Tong Li, Chih-Chung Chou, Wenchao Ding et al. (6 authors)  |  <strong>Affiliation</strong>: Hong Kong University of Science and Technology, Zhuoyu Technology, Fudan University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2512.03510v2" target="_blank">2512.03510v2</a> | <a href="https://arxiv.org/pdf/2512.03510v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2025-12-03  |  <strong>Updated</strong>: 2026-12-22</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of low-quality semantic maps generated from noisy crowdsourced data, which often leads to inaccuracies and incomplete representations. The key insight is the use of a generative map prior learned from high-definition maps, enabling the reconstruction of accurate semantic maps that improve in quality as more data is aggregated, even under extreme noise conditions.</p>
+<p><strong>Key Contribution</strong>: CSMapping employs three main components: (1) a vectorized mapping module that utilizes Chebyshev polynomials for curve representation, producing high-accuracy initial maps; (2) a latent diffusion model that captures structural regularities in maps, trained on HD maps, which serves as a generative prior; (3) constrained maximum-likelihood estimation in the latent space, optimized using Gaussian-basis reparameterization and projected gradient descent to ensure plausibility under the learned prior.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, CSMapping achieves a mean Intersection over Union (mIoU) of 76.5%, which is a 5.2% improvement over the baseline methods. Additionally, it demonstrates scalability with a reduction in mapping time from 300ms to 150ms when processing larger crowdsourced datasets, maintaining high accuracy even with noisy inputs.</p>
+<p><strong>Technical Essence</strong>: By leveraging a generative map prior from high-definition maps and applying constrained latent-space optimization, CSMapping achieves accurate semantic mapping that improves with data volume, resulting in a 5.2% increase in mIoU on nuScenes.</p>
+
+<hr>
+
+
+        <div class="footer">
+            <p>Auto-generated | Source: arXiv | Analyzed by LLM</p>
+            <p>2026-12-26 14:47</p>
+        </div>
+    </div>
+</body>
+</html>

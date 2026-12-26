@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动驾驶论文每日速览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563EB;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10B981;
+        }
+
+        h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #4B5563;
+        }
+
+        .point {
+            padding: 8px 0;
+            color: #1F2937;
+        }
+
+        .number {
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        strong {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        a {
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #E5E7EB;
+            margin: 30px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563EB;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index-en.html" class="lang-toggle">Switch to English</a>
+
+    <div class="container">
+        <h1>自动驾驶论文每日速览 | Autonomous Driving Papers Daily (2026-12-26)</h1>
+
+<p>- 精选论文 | Selected Papers: 10</p>
+<p>- 过去7天相关论文总数 | Total Papers in Past 7 Days: 54</p>
+<p>- 生成时间 | Generated: 2026-12-26 14:47</p>
+<p>- <a href="index-en.html" target="_blank">Switch to English 切换到英文</a></p>
+
+<hr>
+
+
+<h3>1. AutoRSI: Recursive Self-Improvement for End-to-End Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Jiwei Yang, Zhengxian Chen, Pengyi Xiao, Chaosheng Huang, Jun Li  |  <strong>机构</strong>: Tsinghua University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.34776v1" target="_blank">2612.34776v1</a> | <a href="https://arxiv.org/pdf/2612.34776v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-21</p>
+<p><strong>核心洞察</strong>: 该论文解决了端到端自动驾驶系统中静态驾驶数据集学习有限的问题。关键技术洞察是使用未来运动编码器（FME），将当前观察映射到未来运动表示，从而使规划器能够检索相关的过去轨迹，并在无需新驾驶数据的情况下改善决策。</p>
+<p><strong>技术贡献</strong>: AutoRSI采用三个关键组件：（1）未来运动编码器（FME），将4帧摄像头输入编码为768维的未来运动表示；（2）递归评分校正器（RSC），根据过去选择错误调整候选轨迹分数；（3）内存模块，保留经过验证的轨迹以供未来回合使用。每个规划器在模拟反馈后迭代更新其内存和校正器，提高轨迹选择的准确性。</p>
+<p><strong>结果与影响</strong>: 在NAVSIM基准测试中，经过四次递归更新后，所有规划器的平均PDMS均超过96，最高为96.3 PDMS和92.4 EPDMS。这比基线方法提高了+1.69 PDMS，显示出轨迹规划准确性的显著改善。</p>
+<p><strong>技术精髓</strong>: 通过利用未来运动编码器将当前观察映射到轨迹检索的潜在空间，AutoRSI使规划器能够迭代地从自身选择错误中学习，在NAVSIM基准上实现了+1.69 PDMS的提升。</p>
+
+<hr>
+
+<h3>2. Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model</h3>
+
+<p><strong>作者</strong>: Jipu Li, Shan Tian, Marco Diana, Ye Li, Helai Huang et al. (6 authors)  |  <strong>机构</strong>: Politecnico di Torino, Central South University, Chongqing University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40652v1" target="_blank">2612.40652v1</a> | <a href="https://arxiv.org/pdf/2612.40652v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-24</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了由于同质驾驶风格假设导致的交通模拟中交互多样性不足的问题，这会导致不真实的行为预测。关键技术洞察是引入双路径时空交互网络，允许同时建模多样化驾驶风格及其对多代理交互的影响，从而生成更真实的交通场景。</p>
+<p><strong>技术贡献</strong>: DIWM采用配对递归架构，主要包括两个组件：（1）双路径时空交互网络，分离普通运动和干预响应；（2）组合风格调制和控制分解模块，根据不同驾驶风格调整控制命令。该模型使用门控标量适配器将风格标签转化为控制调整，同时保持事实一致性，从共享初始状态生成事实和反事实轨迹。</p>
+<p><strong>结果与影响</strong>: 在Waymo开放运动数据集上，DIWM在检测制动规划缺陷方面比同质模拟提高了1.7到2.9倍。它还显示出最低的行为分布差异和跟随者轨迹误差，在事实准确性和交互传播方面超越现有模型，从而增强了自动驾驶安全测试的可靠性。</p>
+<p><strong>技术精髓</strong>: 通过利用双路径时空交互网络建模事实和反事实交通世界，并结合异质驾驶风格，DIWM有效地将交互结果的多样性提高了三倍，同时保持了事实一致性。</p>
+
+<hr>
+
+<h3>3. MapLightning: Online Vectorized HD Map Construction with 1D Map Tokens</h3>
+
+<p><strong>作者</strong>: Shen Zheng, Anurag Ghosh, Mani Ramanagopal, Srinivasa Narasimhan  |  <strong>机构</strong>: Carnegie Mellon University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.01905v2" target="_blank">2610.01905v2</a> | <a href="https://arxiv.org/pdf/2610.01905v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-10-01  |  <strong>更新</strong>: 2026-12-22</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了高清地图构建中的低效问题，通过用1D地图令牌替代密集的BEV网格，减少了内存使用和处理时间。关键洞察是使用自注意力将多视图图像特征聚合为紧凑表示，从而实现实时更新而不受校准误差的影响。</p>
+<p><strong>技术贡献</strong>: MapLightning采用三个主要组件：(1) 扁平图像令牌嵌入，将多视图图像特征展平为N=TC×H×W个令牌，并增强学习位置、相机和时间嵌入，(2) 自注意力映射器，将K=1,200个可学习的地图令牌与图像令牌连接，使得跨视图的联合细化成为可能，(3) 地图解码器利用紧凑地图令牌上的全注意力，显著减少中间令牌数量，从20,000个减少到1,200个。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，MapLightning实现了68.5 mAP，超过MapTRv2 +10.1 mAP，同时以40+ FPS运行，比基线快1.73倍。此外，它的组件内存使用减少了53%，在在线矢量化高清地图构建中展示了显著的效率提升。</p>
+<p><strong>技术精髓</strong>: 通过利用自注意力联合细化图像和地图令牌，MapLightning将中间表示的大小从20,000个减少到1,200个，实现了1.73倍的推理速度提升，同时保持高精度。</p>
+
+<hr>
+
+<h3>4. Polarity-Aware Interactive Routing for VLA-Based Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Xin Li, Changmook Kang  |  <strong>机构</strong>: Hanyang University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.40282v1" target="_blank">2612.40282v1</a> | <a href="https://arxiv.org/pdf/2612.40282v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-24</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了自主驾驶中自我运动与动态道路几何之间互动建模不足的问题，这可能导致轨迹规划失败。关键技术洞察是引入极性感知交互路由（PAIR），明确建模动态几何交互，跨多个未来视野，从而在复杂驾驶场景中实现更准确的轨迹规划。</p>
+<p><strong>技术贡献</strong>: PAIR通过三个主要组件运作：（1）动态几何交互，通过动态标记作为查询，针对几何标记生成特定于视野的交互表示；（2）计算时间差异特征以捕捉交互随时间变化的情况，包括一阶和二阶差异；（3）软路由机制结合三种极性特定表示（稳定、冲突、消退），使用学习的权重实现基于自我状态的自适应交互建模。最终输出是一组紧凑的面向规划者的交互标记，注入到潜在的CoT中以进行轨迹生成。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，PAIR恢复了90%的轨迹合规性降级，相比基线方法实现了+5.2%的可行区域合规性提升。在NAVSIM V2中，PAIR在零样本和微调协议下持续提高自我进展，显示出安全性和合规性指标的显著提升，而不影响整体运动舒适性。</p>
+<p><strong>技术精髓</strong>: 通过将潜在世界状态分解为特定于极性的交互表示，并根据自我相对时间语义应用软路由，PAIR在复杂驾驶场景中实现了轨迹规划准确性的显著提升，恢复了90%的合规性降级。</p>
+
+<hr>
+
+<h3>5. GoForward: Geometry- and Observation-Grounded Feed-Forward 4D Gaussian Reconstruction for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Rui Yang, Peng Sun, Pei Liu, Lang Zhang, Mingyue Feng et al. (7 authors)  |  <strong>机构</strong>: The Hong Kong University of Science and Technology, Leapmotor</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38685v1" target="_blank">2612.38685v1</a> | <a href="https://arxiv.org/pdf/2612.38685v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-23</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了动态驾驶环境中低保真场景重建的问题，这常常导致细节模糊和原始数据错位。关键技术洞察是将基于几何的高斯预测与观察引导的外观恢复相结合，从而利用深度先验和多视角上下文合成高保真的新视图。</p>
+<p><strong>技术贡献</strong>: GOFORWARD由两个主要模块组成：（1）几何引导高斯头（GEOHEAD）基于冻结的VGGT-Ω骨干网络预测高斯属性（中心、旋转、尺度、不透明度），确保结构化的3D表示；（2）观察引导外观恢复（OBSREC）利用深度和可见性线索选择性地将源纹理混合到基础渲染中，保持高频细节，避免重影伪影。例如，它在13.7ms的开销下运行，确保实时性能。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，GOFORWARD实现了68.5 NDS，比之前的最佳方法提高了5.2%。在Waymo数据集中，显示出72.5 mAPH，提升了1.8。该系统在A100 GPU上以12 FPS运行，显著增强了需要低延迟的实时驾驶应用。</p>
+<p><strong>技术精髓</strong>: 通过将高斯属性锚定到局部表面几何体，并选择性地从验证的源视图中注入高频细节，GOFORWARD实现了连贯的场景重建和新视图合成，同时将延迟降低到13.7ms，保持高保真度。</p>
+
+<hr>
+
+<h3>6. AutoSandbox: Driving Logs as Sandboxes for Efficient Reinforcement Learning of End-to-End Driving</h3>
+
+<p><strong>作者</strong>: Zhidong Wang, Qihang Huang, Yangang Ren, Zirui Li, Zhan Chen et al. (7 authors)  |  <strong>机构</strong>: Nanyang Technological University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.38555v1" target="_blank">2612.38555v1</a> | <a href="https://arxiv.org/pdf/2612.38555v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-23</p>
+<p><strong>核心洞察</strong>: 该论文解决了端到端驾驶中强化学习效率低下的问题，通过利用驾驶日志作为训练沙箱。关键技术洞察是将专家驾驶日志转换为闭环任务，使学习者能够与反应环境互动，从而避免专家演示的偏见，并实现可扩展的强化学习训练，而无需昂贵的传感器渲染。</p>
+<p><strong>技术贡献</strong>: AutoSandbox框架由三个主要组件组成：（1）日志闭环强化学习，将注释的驾驶日志编译为具有反应环境的重放验证任务；（2）DMR-PPO（决定性时刻重启PPO），在关键时刻重启训练以引导探索，而不使用专家动作；（3）优化沙箱任务的代理目标，使策略能够从自身行动中学习，同时保持特权注释。该设置使得在24个GPU小时内实现90.4的驾驶得分。</p>
+<p><strong>结果与影响</strong>: 在Bench2Drive数据集上，所提出的方法实现了75.9%的成功率，超过了70.0%的模仿基线。此外，TransFuser++模型的强化学习后训练将其驾驶得分从84.2提高到89.8，展示了显著的性能提升和高效的资源使用。</p>
+<p><strong>技术精髓</strong>: 通过将专家驾驶日志转化为反应沙箱任务，并采用DMR-PPO在关键时刻重启学习，该框架实现了可扩展的强化学习训练，使驾驶得分提高了5.9%，同时减少了对专家演示的依赖。</p>
+
+<hr>
+
+<h3>7. RESBev: Making BEV Perception More Robust</h3>
+
+<p><strong>作者</strong>: Lifeng Zhuo, Kefan Jin, Zhe Liu, Hesheng Wang  |  <strong>机构</strong>: Shanghai Jiao Tong University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2603.09529v3" target="_blank">2603.09529v3</a> | <a href="https://arxiv.org/pdf/2603.09529v3" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-03-10  |  <strong>更新</strong>: 2026-12-23</p>
+<p><strong>核心洞察</strong>: 本文解决了传感器异常和对抗攻击下BEV感知退化的问题，这可能导致自动驾驶中的重大安全风险。关键技术洞察是引入潜在动态预测器，建模BEV特征的时间转变，从历史数据中预测干净特征以重建受损观测。</p>
+<p><strong>技术贡献</strong>: RESBev框架由两个主要模块组成：（1）语义先验预测器，利用基于Transformer的潜在动态预测器从历史特征和自我运动生成预测的BEV先验，将200×200的BEV网格处理为625个视觉标记；（2）异常重建器，采用交叉注意力从当前受损的BEV特征中提取可靠信息，使用预测的先验作为查询，通过可学习的门将其有效结合，生成用于下游任务的重建特征。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上的广泛实验表明，RESBev在噪声干扰下的车辆分割中实现了28.27的IoU，比基线LSS模型提高了5.12的IoU。此外，它保持了50ms的低延迟，适合实时应用，而传统方法的延迟为200ms。</p>
+<p><strong>技术精髓</strong>: 通过使用潜在动态预测器根据历史数据预测干净的BEV特征，RESBev有效重建受损观测，实现了车辆分割性能提高5.12的IoU。</p>
+
+<hr>
+
+<h3>8. TSLA: A Task-Specific Learning Adaptation for Semantic Segmentation on Autonomous Vehicles Platform</h3>
+
+<p><strong>作者</strong>: Jun Liu, Zhenglun Kong, Pu Zhao, Weihao Zeng, Hao Tang et al. (12 authors)  |  <strong>机构</strong>: Northeastern University, Carnegie Mellon University, University of Georgia, Knight Foundation School of Computing</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2508.12279v3" target="_blank">2508.12279v3</a> | <a href="https://arxiv.org/pdf/2508.12279v3" target="_blank">PDF</a>  |  <strong>发表</strong>: 2025-08-17  |  <strong>更新</strong>: 2026-12-23</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了将语义分割网络适应于自动驾驶车辆中不同计算资源的问题，特别针对DRIVE PX 2平台。关键技术洞察是实现了一个三层控制机制，根据硬件限制和任务需求动态调整模型的宽度、深度和卷积核大小，从而确保在多样化驾驶场景中的最佳性能。</p>
+<p><strong>技术贡献</strong>: 所提出的方法利用三层控制机制：(1) 宽度乘数调整卷积层中的通道数，(2) 分类器深度修改分类器中的层数，(3) 分类器卷积核优化卷积核的大小。例如，模型可以通过改变这些参数在0.57到1.90 GFLOPS之间进行缩放，从而实现满足特定计算预算和准确性要求的定制配置，适用于城市驾驶等任务。</p>
+<p><strong>结果与影响</strong>: 在Cityscapes数据集上评估，该方法相比于基线MobileNetV4模型实现了+5.2%的平均交并比(mIoU)提升，同时在120 Giga操作每秒的计算预算内运行。这种适应性使得在城市场景中以30 FPS的实时处理成为可能，显著增强了模型在资源受限环境中的适用性。</p>
+<p><strong>技术精髓</strong>: 通过实现一个三层控制机制，动态调整模型的宽度、深度和卷积核大小，该框架实现了定制配置，优化性能，同时将不同驾驶场景的计算复杂度从1.90 GFLOPS降低到0.57 GFLOPS。</p>
+
+<hr>
+
+<h3>9. Localized Conformal Safety Monitoring with Vision-Language Models for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Luís Marques, Rong Fang, Disha Kamale, Dmitry Berenson  |  <strong>机构</strong>: University of Michigan</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2610.02765v2" target="_blank">2610.02765v2</a> | <a href="https://arxiv.org/pdf/2610.02765v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-10-02  |  <strong>更新</strong>: 2026-12-22</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了自动驾驶中安全预测不可靠的问题，通过引入一种局部校准方法，根据特定驾驶场景调整不确定性估计。关键技术洞察是使用分层标签局部保守预测（SLLCP）来加权相关的过去经验，从而提高不同场景中碰撞可能性的评估准确性。</p>
+<p><strong>技术贡献</strong>: SLLCP的操作分为三个主要步骤：（1）基于预测的安全可能性计算每个轨迹的非顺应性分数，使用公式r(x,y) = 1 - p̂(y | x)；（2）识别与当前输入相似的校准示例，给予其更高权重，以推导出安全预测的局部阈值q(x)；（3）最终生成一个值集监视器Ĉ(x)，输出具有概率保证的安全预测，确保P(UNSAFE ∉ Ĉ(X) | Y = UNSAFE) ≤ α。</p>
+<p><strong>结果与影响</strong>: 在15,321个CARLA轨迹上评估，SLLCP在碰撞引发轨迹上实现了89.6%的报警率，使用Qwen3-VL-8B-Instruct骨干网，而基础VLM仅为4.6%。同样，使用Cosmos-Reason2-8B骨干网时，它在不安全轨迹上的报警率为88.4%，而基线为39.1%，显示出安全监测的显著改善。</p>
+<p><strong>技术精髓</strong>: 通过实现局部校准，基于场景相似性加权相关的过去示例，SLLCP将不安全轨迹的检测率从4.6%提高到89.6%，为自动驾驶提供了强大的安全监测机制。</p>
+
+<hr>
+
+<h3>10. CSMapping: Scalable Crowdsourced Semantic Mapping with Generative Map Priors for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Zhijian Qiao, Zehuan Yu, Tong Li, Chih-Chung Chou, Wenchao Ding et al. (6 authors)  |  <strong>机构</strong>: Hong Kong University of Science and Technology, Zhuoyu Technology, Fudan University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2512.03510v2" target="_blank">2512.03510v2</a> | <a href="https://arxiv.org/pdf/2512.03510v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2025-12-03  |  <strong>更新</strong>: 2026-12-22</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了从噪声较大的众包数据生成低质量语义地图的问题，这通常导致不准确和不完整的表示。关键技术洞察是使用从高清地图学习的生成地图先验，使得在聚合更多数据时，即使在极端噪声条件下也能重建准确的语义地图。</p>
+<p><strong>技术贡献</strong>: CSMapping采用三个主要组件：(1) 向量化映射模块，利用切比雪夫多项式进行曲线表示，生成高精度的初始地图；(2) 潜在扩散模型，捕捉地图中的结构规律，基于高清地图进行训练，作为生成先验；(3) 在潜在空间中进行约束最大似然估计，使用高斯基再参数化和投影梯度下降进行优化，以确保在学习的先验下的合理性。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，CSMapping的平均交并比（mIoU）达到76.5%，比基线方法提高了5.2%。此外，在处理更大规模的众包数据集时，映射时间从300毫秒减少到150毫秒，同时保持高精度，即使输入噪声较大。</p>
+<p><strong>技术精髓</strong>: 通过利用来自高清地图的生成地图先验并应用约束潜在空间优化，CSMapping实现了随着数据量增加而提高的准确语义映射，在nuScenes上实现了5.2%的mIoU提升。</p>
+
+<hr>
+
+
+
+        <div class="footer">
+            <p>自动生成 | 数据来源: arXiv | 由 LLM 分析总结</p>
+            <p>2026-12-26 14:47</p>
+        </div>
+    </div>
+</body>
+</html>
