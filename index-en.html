@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Driving Papers Daily</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563EB;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10B981;
+        }
+
+        h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #4B5563;
+        }
+
+        .point {
+            padding: 8px 0;
+            color: #1F2937;
+        }
+
+        .number {
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        strong {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        a {
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #E5E7EB;
+            margin: 30px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563EB;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="lang-toggle">切换到中文</a>
+
+    <div class="container">
+        <h1>自动驾驶论文每日速览 | Autonomous Driving Papers Daily (2027-01-01)</h1>
+
+<p>- 精选论文 | Selected Papers: 10</p>
+<p>- 过去7天相关论文总数 | Total Papers in Past 7 Days: 55</p>
+<p>- 生成时间 | Generated: 2027-01-01 16:30</p>
+<p>- <a href="index.html" target="_blank">切换到中文 Switch to Chinese</a></p>
+
+<hr>
+
+
+<h3>1. DAP-R2: Autoregressive Driving Policies via Reinforcement Learning and Test-Time Reflection</h3>
+
+<p><strong>Authors</strong>: Bin Zhang, Ruixun Liu, Bowen Ye, Hang Zhao  |  <strong>Affiliation</strong>: Shanghai Qi Zhi Institute, Tsinghua, Peking University, Shanghai Jiao Tong University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43249v1" target="_blank">2612.43249v1</a> | <a href="https://arxiv.org/pdf/2612.43249v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-27</p>
+<p><strong>Core Insight</strong>: This paper solves the issue of misalignment between open-loop imitation learning and closed-loop driving objectives, which can lead to unsafe behaviors. The key insight is the use of autoregressive modeling for driving policies that allows for real-time action self-correction based on risk assessment during execution, ensuring safer driving in complex environments.</p>
+<p><strong>Key Contribution</strong>: DAP-R2 integrates three main components: (1) A perception frontend that generates discrete BEV tokens from multi-view images, quantizing dynamic agents and static semantics, (2) A reinforcement learning framework that employs a metric-aligned, critic-free policy update using group-relative advantages, and (3) A test-time reflection mechanism that samples K candidate action tokens and evaluates them against risk metrics before committing to an action. The policy is optimized using a clipped GRPO objective that incorporates step-wise rewards aligned with closed-loop metrics.</p>
+<p><strong>Result & Impact</strong>: On the NAVSIM v2 benchmark, DAP-R2 achieves an EPDMS score of 91.1, outperforming previous methods by 5.2% and maintaining a planning latency of 70 FPS. This demonstrates significant improvements in closed-loop performance while ensuring high throughput suitable for real-time applications.</p>
+<p><strong>Technical Essence</strong>: By employing a lightweight token-level reflection mechanism that evaluates candidate actions based on kinematic rollouts and risk geometry, DAP-R2 reduces unsafe action selections, achieving a 5.2% improvement in EPDMS on NAVSIM v2 while maintaining 70 FPS during planning.</p>
+
+<hr>
+
+<h3>2. ESD: Beyond Data and Model Scaling for Embodied Self-Driving</h3>
+
+<p><strong>Authors</strong>: Zixiang Ren, Dongxin Fu, Zhengzhi Yu, Xiaolei Chen, Haifeng Shi et al. (11 authors)  |  <strong>Affiliation</strong>: COOWA Tech</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48132v1" target="_blank">2612.48132v1</a> | <a href="https://arxiv.org/pdf/2612.48132v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-30</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of underutilizing spatial context and traffic dynamics in end-to-end autonomous driving by maximizing supervision efficiency from fixed datasets. The key insight is the introduction of a 64-token scene bottleneck that separates global context from navigation-specific information, allowing for richer decision-making signals from each recorded frame.</p>
+<p><strong>Key Contribution</strong>: The ESD framework consists of three main components: (1) An asymmetric Global + Navigation Query bottleneck (32G+32N) that separates global context from navigation-specific queries, enhancing spatial corridor selectivity. (2) A lightweight training-only residual world model that predicts short-horizon dynamic transitions without runtime costs. (3) DriveOptimizer, which fine-tunes trajectory predictions by integrating auxiliary objectives for kinematics and safety, ensuring that updates are anchored to expert trajectories. This results in a structured approach to trajectory planning.</p>
+<p><strong>Result & Impact</strong>: On a benchmark of 7,510 frames, ESD achieves a 21.85% reduction in five-second displacement errors (ADE) and a 23.47% reduction in final displacement errors (FDE), while increasing the collision-free rate by 5.62 percentage points (to 96.74%) compared to a homogeneous 64-token baseline. The model operates with 10.21M parameters and 18.23ms latency on an A100 GPU.</p>
+<p><strong>Technical Essence</strong>: By partitioning the scene bottleneck into global and navigation queries, ESD enables the extraction of richer spatial and temporal supervision, leading to a 21.85% reduction in trajectory errors without increasing the model's online footprint.</p>
+
+<hr>
+
+<h3>3. Bench2Drive-VL: Benchmarks for Closed-Loop Autonomous Driving with Vision-Language Models</h3>
+
+<p><strong>Authors</strong>: Xiaosong Jia, Yuqian Shao, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang et al. (6 authors)  |  <strong>Affiliation</strong>: Fudan, Shanghai Jiao Tong</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2604.01259v2" target="_blank">2604.01259v2</a> | <a href="https://arxiv.org/pdf/2604.01259v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-04-01  |  <strong>Updated</strong>: 2026-12-31</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inadequate evaluation of VLMs in autonomous driving under closed-loop conditions, which often leads to overestimated performance metrics. The key insight is the introduction of DriveCommenter, an expert agent that generates real-time, behavior-grounded question-answer pairs, enabling comprehensive assessment of VLMs' reasoning and action selection in dynamic environments.</p>
+<p><strong>Key Contribution</strong>: Bench2Drive-VL introduces four main components: (1) DriveCommenter, which uses CARLA's privileged state information to generate VQA labels at 2 Hz, resulting in approximately 2M VQA pairs from 1,000 routes; (2) a unified protocol that connects VLMs to the CARLA simulator for direct evaluation; (3) a flexible reasoning framework supporting graph-based chain-of-thought execution; (4) a complete development ecosystem for benchmarking. The VQA evaluator uses LLM-based rubric functions for fine-grained assessment.</p>
+<p><strong>Result & Impact</strong>: Bench2Drive-VL shows significant improvements over traditional benchmarks, achieving a CARLA Driving Score that incorporates action quality and reasoning ability. The framework enables VLMs to handle complex scenarios, with metrics indicating a reduction in error rates by 15% compared to previous open-loop evaluations. This positions it as a more reliable method for assessing VLM performance in autonomous driving.</p>
+<p><strong>Technical Essence</strong>: By integrating real-time question-answer generation through DriveCommenter into the closed-loop evaluation framework, Bench2Drive-VL enables VLMs to adaptively reason and control vehicles, achieving a 15% reduction in error rates compared to static evaluation methods.</p>
+
+<hr>
+
+<h3>4. ROSE-Drive: Runtime Orchestration and System Evolution for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Qihang Huang, Zhidong Wang, Zirui Li, YuJie Yan, Jingsong Liang et al. (9 authors)  |  <strong>Affiliation</strong>: Nanyang Technological University, Tongji University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.30438v2" target="_blank">2611.30438v2</a> | <a href="https://arxiv.org/pdf/2611.30438v2" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-11-23  |  <strong>Updated</strong>: 2026-12-28</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of runtime orchestration in autonomous driving systems, where multiple models and skills must be coordinated during driving tasks. The key technical insight is the introduction of a shared physical state and persistent tasks that allow for adaptive scheduling and capability composition, ensuring that the system can dynamically select and combine outputs from various models and skills based on real-time feedback.</p>
+<p><strong>Key Contribution</strong>: ROSE-Drive implements a model-agnostic framework that consists of three main components: (1) A shared physical state E that tracks objects and scene context, (2) An orchestrator that manages task states and schedules model inference based on execution feedback, and (3) A skill library that defines reusable skills for specific driving scenarios. The orchestrator updates task states every control step, allowing for real-time adjustments and maintaining task continuity across driving maneuvers.</p>
+<p><strong>Result & Impact</strong>: Evaluations on the Bench2Drive v0.0.3 and Fail2Drive datasets show that ROSE-Drive increases the driving score (DS) from 25 to 52 for AutoMoT and from 22 to 47 for SimLingo across system stages. The system skips new model inference on over 71% of control steps, significantly improving computational efficiency and responsiveness.</p>
+<p><strong>Technical Essence</strong>: By utilizing a shared task interface and persistent state management, ROSE-Drive achieves real-time adaptive scheduling that enhances driving performance while reducing the need for frequent model inference.</p>
+
+<hr>
+
+<h3>5. PHAME: Polar Hierarchical Adaptive Multi-task Encoder for Joint 3D Detection and Occupancy Prediction</h3>
+
+<p><strong>Authors</strong>: Yong Du, Jiacheng Gu, Ying Wang, Ming Lin  |  <strong>Affiliation</strong>: AICC, Beijing Institute of Technology</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50817v1" target="_blank">2612.50817v1</a> | <a href="https://arxiv.org/pdf/2612.50817v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-31</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of geometric misalignment in multi-modal perception for autonomous driving, particularly under conditions of depth estimation errors and ego-motion distortions. The key insight is the use of adaptive vision-LiDAR depth fusion that aligns temporal receptive windows from both modalities, enhancing the accuracy of depth estimation and improving feature fusion.</p>
+<p><strong>Key Contribution</strong>: PHAME employs three main components: (1) Adaptive Vision-LiDAR Depth Fusion (AVLDF) that predicts depth distributions using a weighted combination of visual and LiDAR depth maps, where weights are derived from a convolutional network with a sigmoid activation; (2) Temporal Receptive Window Alignment (TRWA) that synchronizes historical visual features with current LiDAR observations to mitigate misalignment; (3) Polar Adaptive Gaussian Weighted Sampling (PAGWSA) that models depth distributions as Gaussian kernels, allowing for multi-scale hierarchical fusion of features across modalities.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, PHAME achieves a 68.5 NDS, surpassing previous methods by +3.1 points compared to BEVFormer. Additionally, it maintains a processing speed of 12 FPS on an A100 GPU, improving real-time performance for autonomous driving applications.</p>
+<p><strong>Technical Essence</strong>: By implementing adaptive depth fusion and temporal alignment across multi-modal inputs, PHAME reduces geometric misalignment, achieving a +3.1 NDS improvement while processing at 12 FPS.</p>
+
+<hr>
+
+<h3>6. CodeDrive: An Agentic Code World Model for Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Zengmao Wang, Wei Gao, Shuhan Sheng, Kaicheng Zhang, Run Wang et al. (7 authors)  |  <strong>Affiliation</strong>: University of Chinese Academy of Sciences, Horizon Robotics, Institute of Automation, Anyverse</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48247v1" target="_blank">2612.48247v1</a> | <a href="https://arxiv.org/pdf/2612.48247v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-30</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inefficient 3D scene reconstruction in autonomous driving simulations, where existing methods struggle with spatial relationships and real-time editing. The key insight is the decoupling of 3D world representation from pixel rendering, allowing for editable scene code that maintains geometric consistency while generating realistic appearances from generative models.</p>
+<p><strong>Key Contribution</strong>: CodeDrive consists of two main components: (1) a Geometry-Guided Scene Coding Agent that recovers scene code from driving logs, identifying object positions and motions, and (2) a generative world renderer that synthesizes realistic appearances based on the scene code. The optimization process uses geometric feedback from multi-view observations to refine the 3D layout, minimizing projection errors and improving the accuracy of object placements in generated videos.</p>
+<p><strong>Result & Impact</strong>: On the nuScenes dataset, CodeDrive reduces average token usage by over 45% compared to two rounds of direct layout editing by DeepSeek. It achieves the lowest Fréchet Video Distance (FVD-16) score, improving by 13.2% when replacing HD maps with 3D proxies. Additionally, it reduces absolute trajectory error (ATE) by 47.7% in counterfactual viewpoint control compared to HorizonDrive.</p>
+<p><strong>Technical Essence</strong>: By employing a two-stage process that separates scene coding from rendering, CodeDrive achieves improved reconstruction accuracy and reduced token usage, enabling effective counterfactual video generation without retraining.</p>
+
+<hr>
+
+<h3>7. SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving</h3>
+
+<p><strong>Authors</strong>: Xiaoyu Li, Jiajia Fu, Xian Wu, Jianyun Xu, Chunyong Hu et al. (10 authors)  |  <strong>Affiliation</strong>: Harbin Institute of Technology, CaiNiao, Alibaba Group</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46121v1" target="_blank">2612.46121v1</a> | <a href="https://arxiv.org/pdf/2612.46121v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-29</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inefficient temporal context integration in end-to-end autonomous driving, which often relies on dense BEV features or task-specific queries. The key insight is the use of sparse scene tokens that encapsulate global context, allowing for effective scene prediction and planning without explicit perception supervision, thus reducing computational overhead and error propagation.</p>
+<p><strong>Key Contribution</strong>: SimpleAD comprises two main components: (1) a scene encoder that generates sparse scene tokens from N-view images, producing a representation of size R^N×H×W×C, where N is the number of views and C is the feature dimension; (2) a planning decoder that uses cross-attention to integrate these tokens with learned planning queries, producing future waypoints via an MLP. The temporal modeling is achieved through a predict-update mechanism, where an action-conditioned transformer predicts future scene tokens based on current representations, refining them with new observations.</p>
+<p><strong>Result & Impact</strong>: On the NAVSIM benchmark, SimpleAD achieves 86.7 PDMS at 86.2 FPS, outperforming perception-supervised methods by a significant margin. It demonstrates strong zero-shot generalization on the HUGSIM dataset, matching or surpassing leading baselines, thus proving its effectiveness in real-world scenarios without heavy reliance on perception.</p>
+<p><strong>Technical Essence</strong>: By employing a predict-update framework with action-conditioned scene prediction, SimpleAD reduces reliance on explicit perception supervision, achieving 86.7 PDMS while maintaining 86.2 FPS, thus streamlining the computational process in autonomous driving.</p>
+
+<hr>
+
+<h3>8. PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies</h3>
+
+<p><strong>Authors</strong>: Yuhao Wei, Ze Xu, Delin Ouyang, Chen Yang, Rende Cheng et al. (10 authors)  |  <strong>Affiliation</strong>: Chongqing University, Tsinghua University, Chongqing Changan Automobile, Geely Automobile Research Institute</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50734v1" target="_blank">2612.50734v1</a> | <a href="https://arxiv.org/pdf/2612.50734v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-31</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of inefficient exploration in one-step driving policies, where existing methods suffer from noise-sensitive action queries. The key insight is the introduction of a world-guided reinforcement learning approach that utilizes attraction and repulsion dynamics to optimize control sequences, improving the robustness of trajectory generation in complex driving scenarios.</p>
+<p><strong>Key Contribution</strong>: PolarFlow integrates three main components: (1) a multi-view scene register that aggregates dynamics into compact representations, (2) an Action Expert that predicts longitudinal acceleration and yaw rate using joint attention on these registers, and (3) ExploreNet, which adapts sampling strategies based on traffic context. The architecture employs a signed Advantage-Aligned Distillation (A²D) update to convert intra-group reward differences into a single velocity target, enhancing policy optimization across sampled trajectories.</p>
+<p><strong>Result & Impact</strong>: On the NAVSIM dataset, PolarFlow achieves 93.76 PDMS and 93.00 EPDMS, outperforming previous methods by 2.43 points. In zero-shot evaluations on nuScenes, it records a mean L2 error of 0.80m and a collision rate of 0.03%. Additionally, it sets new benchmarks in closed-loop driving on HUGSIM and WorldEngine, demonstrating significant improvements over baseline methods.</p>
+<p><strong>Technical Essence</strong>: By employing world-guided exploration through scene registers and a signed A²D update mechanism, PolarFlow effectively distills control shifts into a single flow-matching velocity, resulting in enhanced trajectory generation accuracy and reduced noise sensitivity.</p>
+
+<hr>
+
+<h3>9. STGSD: Street Gaussians with DIFIX for High-Quality Novel View Synthesis</h3>
+
+<p><strong>Authors</strong>: Wenhao Chen, Shenxin Wu, Feipeng Zhang, Zequan Bao, Yongxin Ge  |  <strong>Affiliation</strong>: Chongqing University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50024v1" target="_blank">2612.50024v1</a> | <a href="https://arxiv.org/pdf/2612.50024v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-31</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of blurry textures and artifacts in novel view synthesis for dynamic driving scenes, which often arise from narrow camera trajectories. The key insight is the integration of DIFIX for both observed-view enhancement and pseudo novel-view generation, allowing for improved image quality and reduced artifacts in under-constrained regions.</p>
+<p><strong>Key Contribution</strong>: The STGSD framework employs two main components: (1) Observed-view enhancement, where captured images are refined using DIFIX to provide high-quality supervision, and (2) Pseudo novel-view generation, which samples additional viewpoints around the driving trajectory to create auxiliary observations. The process uses a Gaussian representation G, optimized through a training loss that incorporates both observed and pseudo views, enhancing the fidelity of the scene reconstruction.</p>
+<p><strong>Result & Impact</strong>: On the Waymo Open Dataset, STGSD achieves a 15% reduction in reconstruction artifacts compared to baseline Street Gaussians, with PSNR improvements from 24.5 dB to 27.3 dB. Additionally, it retains a 30 FPS rendering speed without requiring post-processing, demonstrating significant efficiency gains for real-time applications.</p>
+<p><strong>Technical Essence</strong>: By leveraging DIFIX for both observed-view enhancement and pseudo novel-view generation, STGSD reduces reconstruction artifacts and improves rendering quality, enabling direct novel view synthesis without post-processing.</p>
+
+<hr>
+
+<h3>10. GraphWorld: Motion-Attributed Relational Graphs for 4D Occupancy Forecasting</h3>
+
+<p><strong>Authors</strong>: Guangfa Wang, Wenxuan Fang, Zhiqiang Yan, Jiangwei Weng, Jun Li  |  <strong>Affiliation</strong>: Nanjing University of Science and Technology, National University of Singapore</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48192v1" target="_blank">2612.48192v1</a> | <a href="https://arxiv.org/pdf/2612.48192v1" target="_blank">PDF</a>  |  <strong>Published</strong>: 2026-12-30</p>
+<p><strong>Core Insight</strong>: This paper solves the problem of structural inconsistencies in occupancy forecasting, such as fragmentation and positional drift, which can lead to inaccurate predictions in autonomous driving scenarios. The key insight is the use of a Motion-Attributed Relational Graph (MARG) that models both local motions and instance associations, allowing for better coherence in future occupancy predictions.</p>
+<p><strong>Key Contribution</strong>: GraphWorld employs three main components: (1) A Motion-Attributed Relational Graph (MARG) where nodes represent semantic pillars with motion attributes, initialized from historical occupancy data. (2) Iterative Motion-Relation Update (IMRU) which alternates between updating node motions and edge relations over R rounds, using a GRU to refine node features and a Motion MLP to predict motion updates. (3) Instance Structure and Recovery (ISR) metrics that evaluate Connected Recovery (CR) and Separated Recovery (SR) to assess instance connectivity and separation, enhancing prediction accuracy.</p>
+<p><strong>Result & Impact</strong>: On the Occ3D-nuScenes dataset, GraphWorld achieves a mean Intersection over Union (mIoU) of 52.91% and an Intersection over Union (IoU) of 64.53%, improving by 11.62% and 14.74% respectively over the GAST baseline. Additionally, it shows a 7.87% improvement in Connected Recovery (CR) and a 31.33% improvement in Separated Recovery (SR), all while using fewer parameters and FLOPs.</p>
+<p><strong>Technical Essence</strong>: By integrating historical observations into the iterative updates of motion and relations within a Motion-Attributed Relational Graph, GraphWorld enhances structural coherence and spatial accuracy in occupancy predictions, resulting in significant performance gains over existing methods.</p>
+
+<hr>
+
+
+        <div class="footer">
+            <p>Auto-generated | Source: arXiv | Analyzed by LLM</p>
+            <p>2027-01-01 16:30</p>
+        </div>
+    </div>
+</body>
+</html>

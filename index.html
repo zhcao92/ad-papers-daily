@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动驾驶论文每日速览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563EB;
+            font-size: 28px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #10B981;
+        }
+
+        h3 {
+            color: #1F2937;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #4B5563;
+        }
+
+        .point {
+            padding: 8px 0;
+            color: #1F2937;
+        }
+
+        .number {
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        strong {
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        a {
+            color: #2563EB;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #E5E7EB;
+            margin: 30px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563EB;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index-en.html" class="lang-toggle">Switch to English</a>
+
+    <div class="container">
+        <h1>自动驾驶论文每日速览 | Autonomous Driving Papers Daily (2027-01-01)</h1>
+
+<p>- 精选论文 | Selected Papers: 10</p>
+<p>- 过去7天相关论文总数 | Total Papers in Past 7 Days: 55</p>
+<p>- 生成时间 | Generated: 2027-01-01 16:30</p>
+<p>- <a href="index-en.html" target="_blank">Switch to English 切换到英文</a></p>
+
+<hr>
+
+
+<h3>1. DAP-R2: Autoregressive Driving Policies via Reinforcement Learning and Test-Time Reflection</h3>
+
+<p><strong>作者</strong>: Bin Zhang, Ruixun Liu, Bowen Ye, Hang Zhao  |  <strong>机构</strong>: Shanghai Qi Zhi Institute, Tsinghua, Peking University, Shanghai Jiao Tong University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.43249v1" target="_blank">2612.43249v1</a> | <a href="https://arxiv.org/pdf/2612.43249v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-27</p>
+<p><strong>核心洞察</strong>: 本文解决了开放环模仿学习与闭环驾驶目标之间的不一致问题，这可能导致不安全行为。关键技术洞察是使用自回归建模驱动策略，允许在执行过程中基于风险评估进行实时动作自我修正，从而确保在复杂环境中的安全驾驶。</p>
+<p><strong>技术贡献</strong>: DAP-R2集成了三个主要组件：（1）一个感知前端，从多视角图像生成离散BEV标记，量化动态代理和静态语义；（2）一个强化学习框架，采用基于度量对齐的无评论政策更新，使用组相对优势；（3）一个测试时反射机制，在提交动作之前对K个候选动作标记进行采样并根据风险指标进行评估。该策略使用剪切GRPO目标进行优化，包含与闭环指标对齐的逐步奖励。</p>
+<p><strong>结果与影响</strong>: 在NAVSIM v2基准上，DAP-R2实现了91.1的EPDMS得分，超越了之前的方法5.2%，并保持70 FPS的规划延迟。这表明在确保高吞吐量的同时，闭环性能显著提升，适用于实时应用。</p>
+<p><strong>技术精髓</strong>: 通过采用轻量级的标记级反射机制，根据运动学滚动和风险几何评估候选动作，DAP-R2减少了不安全动作选择，在NAVSIM v2上实现了5.2%的EPDMS提升，同时保持70 FPS的规划速度。</p>
+
+<hr>
+
+<h3>2. ESD: Beyond Data and Model Scaling for Embodied Self-Driving</h3>
+
+<p><strong>作者</strong>: Zixiang Ren, Dongxin Fu, Zhengzhi Yu, Xiaolei Chen, Haifeng Shi et al. (11 authors)  |  <strong>机构</strong>: COOWA Tech</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48132v1" target="_blank">2612.48132v1</a> | <a href="https://arxiv.org/pdf/2612.48132v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-30</p>
+<p><strong>核心洞察</strong>: 该论文解决了在端到端自主驾驶中未充分利用空间上下文和交通动态的问题，通过最大化固定数据集的监督效率。关键洞察是引入64个令牌的场景瓶颈，分离全局上下文和导航特定信息，从而允许从每个记录帧中提取更丰富的决策信号。</p>
+<p><strong>技术贡献</strong>: ESD框架由三个主要组件组成：(1)不对称的全局+导航查询瓶颈（32G+32N），将全局上下文与导航特定查询分开，增强空间走廊选择性。(2)轻量级的训练专用残差世界模型，在不增加运行时成本的情况下预测短期动态转变。(3)DriveOptimizer，通过整合运动学和安全性等辅助目标来微调轨迹预测，确保更新锚定于专家轨迹。这种结构化的方法改善了轨迹规划。</p>
+<p><strong>结果与影响</strong>: 在7510帧的基准测试中，ESD实现了5秒位移误差（ADE）减少21.85%和最终位移误差（FDE）减少23.47%，同时将无碰撞率提高了5.62个百分点（达到96.74%），与均匀的64个令牌基线相比。该模型在A100 GPU上运行时参数为1021万，延迟为18.23毫秒。</p>
+<p><strong>技术精髓</strong>: 通过将场景瓶颈划分为全局和导航查询，ESD实现了更丰富的空间和时间监督提取，从而在不增加模型在线占用的情况下，减少了21.85%的轨迹误差。</p>
+
+<hr>
+
+<h3>3. Bench2Drive-VL: Benchmarks for Closed-Loop Autonomous Driving with Vision-Language Models</h3>
+
+<p><strong>作者</strong>: Xiaosong Jia, Yuqian Shao, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang et al. (6 authors)  |  <strong>机构</strong>: Fudan, Shanghai Jiao Tong</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2604.01259v2" target="_blank">2604.01259v2</a> | <a href="https://arxiv.org/pdf/2604.01259v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-04-01  |  <strong>更新</strong>: 2026-12-31</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了在闭环条件下对VLM进行评估不足的问题，这常常导致性能指标被高估。关键的洞察是引入DriveCommenter，一个专家代理，能够实时生成基于行为的问答对，从而全面评估VLM在动态环境中的推理和动作选择。</p>
+<p><strong>技术贡献</strong>: Bench2Drive-VL引入了四个主要组件：（1）DriveCommenter，利用CARLA的特权状态信息以2 Hz的频率生成VQA标签，从1000条路线中生成约200万对VQA；（2）一个统一的协议，将VLM连接到CARLA模拟器进行直接评估；（3）一个支持基于图的思维链执行的灵活推理框架；（4）一个完整的开发生态系统用于基准测试。VQA评估器使用基于LLM的评分函数进行细致评估。</p>
+<p><strong>结果与影响</strong>: Bench2Drive-VL在传统基准测试中显示出显著改进，获得了结合动作质量和推理能力的CARLA驾驶评分。该框架使VLM能够处理复杂场景，指标显示与之前的开放循环评估相比，错误率降低了15%。这使其成为评估VLM在自动驾驶中表现的更可靠方法。</p>
+<p><strong>技术精髓</strong>: 通过将DriveCommenter的实时问答生成集成到闭环评估框架中，Bench2Drive-VL使VLM能够自适应推理和控制车辆，与静态评估方法相比，错误率降低了15%。</p>
+
+<hr>
+
+<h3>4. ROSE-Drive: Runtime Orchestration and System Evolution for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Qihang Huang, Zhidong Wang, Zirui Li, YuJie Yan, Jingsong Liang et al. (9 authors)  |  <strong>机构</strong>: Nanyang Technological University, Tongji University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2611.30438v2" target="_blank">2611.30438v2</a> | <a href="https://arxiv.org/pdf/2611.30438v2" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-11-23  |  <strong>更新</strong>: 2026-12-28</p>
+<p><strong>核心洞察</strong>: 本文解决了自主驾驶系统中运行时编排的问题，其中多个模型和技能必须在驾驶任务中协调。关键技术洞察是引入共享物理状态和持久任务，允许自适应调度和能力组合，确保系统能够根据实时反馈动态选择和组合来自各种模型和技能的输出。</p>
+<p><strong>技术贡献</strong>: ROSE-Drive实现了一个模型无关的框架，主要由三个组件组成：(1) 共享物理状态E，跟踪对象和场景上下文，(2) 管理任务状态并根据执行反馈调度模型推理的调度器，以及(3) 定义特定驾驶场景的可重用技能的技能库。调度器每个控制步骤更新任务状态，允许实时调整并在驾驶操作中保持任务连续性。</p>
+<p><strong>结果与影响</strong>: 在Bench2Drive v0.0.3和Fail2Drive数据集上的评估显示，ROSE-Drive将AutoMoT的驾驶得分（DS）从25提高到52，将SimLingo的得分从22提高到47。该系统在超过71%的控制步骤中跳过新的模型推理，显著提高了计算效率和响应能力。</p>
+<p><strong>技术精髓</strong>: 通过利用共享任务接口和持久状态管理，ROSE-Drive实现了实时自适应调度，增强了驾驶性能，同时减少了频繁模型推理的需求。</p>
+
+<hr>
+
+<h3>5. PHAME: Polar Hierarchical Adaptive Multi-task Encoder for Joint 3D Detection and Occupancy Prediction</h3>
+
+<p><strong>作者</strong>: Yong Du, Jiacheng Gu, Ying Wang, Ming Lin  |  <strong>机构</strong>: AICC, Beijing Institute of Technology</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50817v1" target="_blank">2612.50817v1</a> | <a href="https://arxiv.org/pdf/2612.50817v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-31</p>
+<p><strong>核心洞察</strong>: 本文解决了自动驾驶中多模态感知的几何不对齐问题，特别是在深度估计误差和自我运动失真条件下。关键技术洞察是使用自适应视觉-激光雷达深度融合，能够对齐两种模态的时间感受窗口，从而提高深度估计的准确性和特征融合的效果。</p>
+<p><strong>技术贡献</strong>: PHAME采用三个主要组件：（1）自适应视觉-激光雷达深度融合（AVLDF），通过视觉和激光雷达深度图的加权组合预测深度分布，权重通过带有sigmoid激活的卷积网络获得；（2）时间感受窗口对齐（TRWA），将历史视觉特征与当前激光雷达观测同步，以减轻不对齐；（3）极坐标自适应高斯加权采样（PAGWSA），将深度分布建模为高斯核，允许跨模态特征的多尺度层次融合。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，PHAME实现了68.5的NDS，相比BEVFormer提高了+3.1分。此外，它在A100 GPU上保持12 FPS的处理速度，提高了自动驾驶应用的实时性能。</p>
+<p><strong>技术精髓</strong>: 通过实现自适应深度融合和跨多模态输入的时间对齐，PHAME减少了几何不对齐，实现了+3.1 NDS的提升，同时以12 FPS的速度处理。</p>
+
+<hr>
+
+<h3>6. CodeDrive: An Agentic Code World Model for Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Zengmao Wang, Wei Gao, Shuhan Sheng, Kaicheng Zhang, Run Wang et al. (7 authors)  |  <strong>机构</strong>: University of Chinese Academy of Sciences, Horizon Robotics, Institute of Automation, Anyverse</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48247v1" target="_blank">2612.48247v1</a> | <a href="https://arxiv.org/pdf/2612.48247v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-30</p>
+<p><strong>核心洞察</strong>: 该论文解决了自动驾驶仿真中3D场景重建效率低下的问题，现有方法在空间关系和实时编辑方面存在困难。关键技术洞察是将3D世界表示与像素渲染解耦，允许可编辑的场景代码在生成逼真外观的同时保持几何一致性。</p>
+<p><strong>技术贡献</strong>: CodeDrive由两个主要组件组成：（1）几何引导场景编码代理，从驾驶日志中恢复场景代码，识别对象位置和运动；（2）生成世界渲染器，根据场景代码合成逼真的外观。优化过程使用来自多视角观察的几何反馈来细化3D布局，最小化投影误差，提高生成视频中对象位置的准确性。</p>
+<p><strong>结果与影响</strong>: 在nuScenes数据集上，CodeDrive与DeepSeek的两轮直接布局编辑相比，平均令牌使用量减少超过45%。它在FVD-16得分上达到最低，替换HD地图为3D代理时提高了13.2%。此外，在反事实视点控制中，相较于HorizonDrive，它的绝对轨迹误差（ATE）减少了47.7%。</p>
+<p><strong>技术精髓</strong>: 通过采用将场景编码与渲染分离的两阶段过程，CodeDrive实现了更高的重建准确性和减少的令牌使用，从而在不重新训练的情况下实现有效的反事实视频生成。</p>
+
+<hr>
+
+<h3>7. SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving</h3>
+
+<p><strong>作者</strong>: Xiaoyu Li, Jiajia Fu, Xian Wu, Jianyun Xu, Chunyong Hu et al. (10 authors)  |  <strong>机构</strong>: Harbin Institute of Technology, CaiNiao, Alibaba Group</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.46121v1" target="_blank">2612.46121v1</a> | <a href="https://arxiv.org/pdf/2612.46121v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-29</p>
+<p><strong>核心洞察</strong>: 该论文解决了端到端自动驾驶中时间上下文集成效率低下的问题，传统方法通常依赖于密集的BEV特征或任务特定查询。关键技术洞察是使用稀疏场景标记来封装全局上下文，从而有效地进行场景预测和规划，而无需显式的感知监督，从而减少计算开销和误差传播。</p>
+<p><strong>技术贡献</strong>: SimpleAD由两个主要组件组成：（1）场景编码器从N视图图像生成稀疏场景标记，产生大小为R^N×H×W×C的表示，其中N是视图数量，C是特征维度；（2）规划解码器使用交叉注意力将这些标记与学习的规划查询集成，生成未来的路径点，采用MLP进行处理。时间建模通过预测-更新机制实现，动作条件的变换器基于当前表示预测未来场景标记，并用新观察进行细化。</p>
+<p><strong>结果与影响</strong>: 在NAVSIM基准测试中，SimpleAD以86.7 PDMS和86.2 FPS的速度超越了感知监督方法，表现出强大的零样本泛化能力，在HUGSIM数据集上与领先基线相匹配或超越，证明其在真实场景中的有效性，而不重度依赖感知。</p>
+<p><strong>技术精髓</strong>: 通过采用基于动作条件的场景预测的预测-更新框架，SimpleAD减少了对显式感知监督的依赖，实现了86.7 PDMS，同时保持86.2 FPS，从而简化了自动驾驶中的计算过程。</p>
+
+<hr>
+
+<h3>8. PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies</h3>
+
+<p><strong>作者</strong>: Yuhao Wei, Ze Xu, Delin Ouyang, Chen Yang, Rende Cheng et al. (10 authors)  |  <strong>机构</strong>: Chongqing University, Tsinghua University, Chongqing Changan Automobile, Geely Automobile Research Institute</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50734v1" target="_blank">2612.50734v1</a> | <a href="https://arxiv.org/pdf/2612.50734v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-31</p>
+<p><strong>核心洞察</strong>: 该论文解决了一步驾驶策略中低效探索的问题，现有方法在噪声敏感的动作查询中表现不佳。关键技术洞察是引入一种世界引导的强化学习方法，利用吸引和排斥动态来优化控制序列，从而提高复杂驾驶场景中轨迹生成的鲁棒性。</p>
+<p><strong>技术贡献</strong>: PolarFlow集成了三个主要组件：（1）多视角场景寄存器，将动态聚合为紧凑表示；（2）动作专家，利用对这些寄存器的联合注意力预测纵向加速度和偏航率；（3）ExploreNet，根据交通上下文调整采样策略。该架构采用签名优势对齐蒸馏（A²D）更新，将组内奖励差异转化为单一速度目标，从而增强跨采样轨迹的策略优化。</p>
+<p><strong>结果与影响</strong>: 在NAVSIM数据集上，PolarFlow实现了93.76 PDMS和93.00 EPDMS，超越了先前方法2.43分。在nuScenes的零样本评估中，其平均L2误差为0.80m，碰撞率为0.03%。此外，在HUGSIM和WorldEngine的闭环驾驶中设定了新基准，显示出相较于基线方法的显著改进。</p>
+<p><strong>技术精髓</strong>: 通过采用世界引导的探索和场景寄存器，以及签名A²D更新机制，PolarFlow有效地将控制转变蒸馏为单一流匹配速度，从而提高轨迹生成的准确性并减少噪声敏感性。</p>
+
+<hr>
+
+<h3>9. STGSD: Street Gaussians with DIFIX for High-Quality Novel View Synthesis</h3>
+
+<p><strong>作者</strong>: Wenhao Chen, Shenxin Wu, Feipeng Zhang, Zequan Bao, Yongxin Ge  |  <strong>机构</strong>: Chongqing University</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.50024v1" target="_blank">2612.50024v1</a> | <a href="https://arxiv.org/pdf/2612.50024v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-31</p>
+<p><strong>核心洞察</strong>: 本论文解决了动态驾驶场景中新视角合成中模糊纹理和伪影的问题，这些问题通常源于狭窄的相机轨迹。关键技术洞察是将DIFIX集成用于观察视图增强和伪新视图生成，从而提高图像质量并减少在欠约束区域的伪影。</p>
+<p><strong>技术贡献</strong>: STGSD框架采用两个主要组件：（1）观察视图增强，通过使用DIFIX来优化捕获的图像，以提供高质量的监督；（2）伪新视图生成，围绕驾驶轨迹采样额外的视点以创建辅助观察。该过程使用高斯表示G，通过结合观察和伪视图的训练损失进行优化，从而增强场景重建的保真度。</p>
+<p><strong>结果与影响</strong>: 在Waymo开放数据集上，STGSD相比于基线Street Gaussians减少了15%的重建伪影，PSNR从24.5 dB提高到27.3 dB。此外，它在不需要后处理的情况下保持30 FPS的渲染速度，展示了实时应用的显著效率提升。</p>
+<p><strong>技术精髓</strong>: 通过利用DIFIX进行观察视图增强和伪新视图生成，STGSD减少了重建伪影并提高了渲染质量，实现了无需后处理的直接新视角合成。</p>
+
+<hr>
+
+<h3>10. GraphWorld: Motion-Attributed Relational Graphs for 4D Occupancy Forecasting</h3>
+
+<p><strong>作者</strong>: Guangfa Wang, Wenxuan Fang, Zhiqiang Yan, Jiangwei Weng, Jun Li  |  <strong>机构</strong>: Nanjing University of Science and Technology, National University of Singapore</p>
+<p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2612.48192v1" target="_blank">2612.48192v1</a> | <a href="https://arxiv.org/pdf/2612.48192v1" target="_blank">PDF</a>  |  <strong>发表</strong>: 2026-12-30</p>
+<p><strong>核心洞察</strong>: 这篇论文解决了占用预测中的结构不一致性问题，如实例碎片化和位置漂移，这可能导致自动驾驶场景中的不准确预测。关键的洞察是使用运动属性关系图（MARG），该图同时建模局部运动和实例关联，从而提高未来占用预测的一致性。</p>
+<p><strong>技术贡献</strong>: GraphWorld采用三个主要组件：（1）运动属性关系图（MARG），其中节点代表具有运动属性的语义柱，从历史占用数据初始化；（2）迭代运动-关系更新（IMRU），在R轮中交替更新节点运动和边关系，使用GRU细化节点特征，并通过运动MLP预测运动更新；（3）实例结构和恢复（ISR）指标，评估连接恢复（CR）和分离恢复（SR），以评估实例连接性和分离性，从而增强预测准确性。</p>
+<p><strong>结果与影响</strong>: 在Occ3D-nuScenes数据集上，GraphWorld的平均交并比（mIoU）达到52.91%，交并比（IoU）为64.53%，分别比GAST基线提高了11.62%和14.74%。此外，在连接恢复（CR）上提高了7.87%，在分离恢复（SR）上提高了31.33%，同时使用更少的参数和FLOPs。</p>
+<p><strong>技术精髓</strong>: 通过将历史观察集成到运动和关系的迭代更新中，GraphWorld在运动属性关系图中增强了占用预测的结构一致性和空间准确性，从而实现了显著的性能提升。</p>
+
+<hr>
+
+
+
+        <div class="footer">
+            <p>自动生成 | 数据来源: arXiv | 由 LLM 分析总结</p>
+            <p>2027-01-01 16:30</p>
+        </div>
+    </div>
+</body>
+</html>
